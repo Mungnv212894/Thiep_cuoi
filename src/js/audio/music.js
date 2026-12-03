@@ -47,6 +47,7 @@ export function createMusic(cfg, bus) {
   const opts = cfg.raw.music || {};
   let { engine, external } = pickEngine(opts);
   let want = false;
+  let userOff = false;   // khách tự bấm tắt nhạc → không tự bật lại khi chạm vào trang
 
   const set = playing => {
     document.body.classList.toggle('playing', playing);
@@ -90,11 +91,21 @@ export function createMusic(cfg, bus) {
       }
       set(want);
     },
-    pause() { want = false; engine.pause(); set(false); },
-    toggle() { return want ? api.pause() : api.play(); },
+    pause() { want = false; userOff = true; engine.pause(); set(false); },
+    toggle() { if (!want) userOff = false; return want ? api.pause() : api.play(); },
     progress: () => engine.progress(),
     get engine() { return engine; }   // để debug trong Console
   };
+
+  // Chạm vào bất kỳ đâu trên trang là phát nhạc (trình duyệt chỉ cho phát sau một thao tác).
+  // Không tự bật lại nếu khách đã chủ động bấm tắt.
+  const startEvents = ['pointerdown', 'touchend', 'keydown'];
+  const startOnTouch = e => {
+    if (e.target.closest?.('#musicBtn, #tcPlay')) return;   // nút nhạc tự xử lý
+    if (want || userOff) return;
+    api.play();
+  };
+  startEvents.forEach(t => addEventListener(t, startOnTouch, { capture: true, passive: true }));
 
   // Tạm dừng khi khách rời trang (chuyển tab/app), phát tiếp khi quay lại
   document.addEventListener('visibilitychange', () => {

@@ -298,7 +298,7 @@ music: {
 
 **3. Nhạc tự tạo (mặc định).** Khi để trống `youtube` và `src`, thiệp phát bản **Canon in D (Pachelbel)** phối cho piano. Code tự tạo cả bản nhạc lẫn tiếng đàn, dài khoảng 1 phút 30 giây và phát lặp lại. Đặt `preset: "musicbox"` để đổi sang hộp nhạc.
 
-Trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Vì vậy nhạc bắt đầu đúng lúc khách mở phong bì. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc.
+Trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Vì vậy nhạc bắt đầu ngay khi khách **chạm vào bất kỳ đâu** trên thiệp, thường là lúc mở phong bì. Bài hát **tự phát lại từ đầu** khi hết, nên khách ở lại bao lâu cũng có nhạc. Khách rời trang (chuyển tab, sang Zalo, khoá màn hình) thì nhạc tạm dừng, quay lại thì phát tiếp; nếu điện thoại chặn tự phát lại, nhạc sẽ tiếp tục ở lần chạm kế tiếp. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc; khách đã bấm tắt thì chạm vào trang không tự bật lại.
 
 ---
 
