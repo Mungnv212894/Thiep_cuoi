@@ -1,0 +1,17 @@
+/* =========================================================
+   TIỆC CƯỚI + ĐẾM NGƯỢC
+   ========================================================= */
+.photo-bg{color:#fff;background:#141a12}
+.pbg{position:absolute;inset:-18% 0;z-index:0;will-change:transform}
+.pbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.85)}
+.photo-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,18,.4),rgba(20,26,18,.2) 50%,rgba(20,26,18,.6));z-index:1}
+.party-inner{z-index:2}
+.party-line{font-family:var(--sans);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#e8dcc2;margin-top:6px}
+.party-time{font-size:clamp(76px,12vw,128px);font-weight:300;line-height:1;margin:12px 0;color:#fff;letter-spacing:.04em}
+.party-date{font-family:var(--sans);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l)}
+.countdown{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin-top:48px}
+.countdown div{width:clamp(72px,16vw,120px);padding:18px 0 14px;border:1px solid rgba(220,195,142,.4);border-radius:14px;background:rgba(15,20,14,.35);backdrop-filter:blur(8px)}
+.countdown b{display:block;font-size:clamp(36px,6vw,56px);font-weight:400;line-height:1;transition:opacity .7s var(--slow),transform .9s var(--slow),filter .7s}
+.countdown b.tick{opacity:.15;transform:translateY(-14px);filter:blur(4px)}
+.countdown span{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l)}
+.countdown-done{font-family:var(--script);font-size:clamp(40px,6vw,64px);color:var(--gold-l);margin-top:40px}

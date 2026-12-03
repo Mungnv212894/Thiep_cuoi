@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tạo link mời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/pages/links.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="kicker">Tạo link mời</p>
+      <h1 id="coupleTitle">Thiệp cưới</h1>
+    </div>
+    <nav class="top-links">
+      <a href="./" target="_blank">Xem thiệp ↗</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid2">
+      <div class="box">
+        <h2>Danh sách khách</h2>
+        <p class="hint">Mỗi dòng một tên, ví dụ <i>Bạn Lan</i>, <i>Anh Tuấn và gia đình</i>. Tên sẽ hiện trên phong bì ở dòng "Gửi tới …". Danh sách chỉ lưu trên trình duyệt của máy này.</p>
+        <textarea id="guestList" rows="10" placeholder="Bạn Lan&#10;Anh Tuấn và gia đình&#10;Em Hoa và người thương"></textarea>
+        <div class="row">
+          <label class="grow">Địa chỉ gốc của thiệp
+            <input id="baseUrl" placeholder="http://192.168.1.10:8080/">
+          </label>
+        </div>
+        <p class="hint">Khách dùng điện thoại cùng Wi-Fi: dùng địa chỉ "Cùng Wi-Fi" mà cửa sổ server in ra. Nếu đã đưa thiệp lên mạng thì dán tên miền vào đây.</p>
+        <button class="btn" id="genBtn">Tạo link</button>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h2>Link mời</h2>
+          <button class="btn ghost small" id="copyAllBtn">Sao chép tất cả</button>
+        </div>
+        <ul class="links" id="linkList"><li class="empty">Chưa có link nào.</li></ul>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="src/js/links.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* =========================================================
+   LỜI CẢM ƠN (footer)
+   ========================================================= */
+.thanks{position:relative;min-height:90vh;display:grid;place-items:center;color:#fff;overflow:hidden;background:#141a12}
+.thanks::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,rgba(20,26,18,.25),rgba(20,26,18,.8));z-index:1}
+.thanks-inner{position:relative;z-index:2;padding:0 20px}
+.script.big{font-size:clamp(80px,14vw,170px);line-height:1;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.thanks-text{font-size:clamp(20px,2.6vw,26px);font-style:italic;max-width:620px;margin:18px auto 0;color:#efe7d6}
+.thanks-names{margin-top:24px;font-family:var(--sans);font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-l)}

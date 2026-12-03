@@ -1,0 +1,11 @@
+/* =========================================================
+   ALBUM — lưới ảnh masonry
+   ========================================================= */
+.masonry{columns:3 280px;column-gap:16px}
+.masonry figure{break-inside:avoid;margin-bottom:16px;overflow:hidden;border-radius:6px;position:relative;cursor:zoom-in;background:#e4dac6}
+.masonry img{width:100%;height:auto;transform:scale(1.15);transition:transform 3s var(--slow),filter 1.4s;filter:saturate(.95)}
+.masonry figure.in img{transform:scale(1)}
+.masonry figure:hover img{transform:scale(1.06);filter:saturate(1.05) brightness(1.03)}
+.masonry figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);border-radius:6px;pointer-events:none}
+#album .btn{margin-top:40px}
+@media (max-width:600px){.masonry{columns:2 140px;column-gap:10px}.masonry figure{margin-bottom:10px}}

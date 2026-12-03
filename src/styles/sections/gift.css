@@ -1,0 +1,31 @@
+/* =========================================================
+   HỘP QUÀ MỪNG
+   ========================================================= */
+.giftbox{position:relative;width:170px;height:170px;margin:10px auto 60px;display:block;animation:wiggle 4s ease-in-out infinite}
+.gb-body{position:absolute;left:12px;right:12px;bottom:0;height:110px;background:linear-gradient(160deg,var(--wine),var(--wine-d));border-radius:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.gb-ribbon{position:absolute;left:50%;bottom:0;width:20px;height:110px;margin-left:-10px;background:linear-gradient(var(--gold-l),var(--gold));z-index:2}
+.gb-lid{position:absolute;left:2px;right:2px;top:40px;height:34px;background:linear-gradient(160deg,#a32a2d,var(--wine));border-radius:6px;z-index:3;box-shadow:0 6px 10px rgba(0,0,0,.25);transition:transform 1.8s var(--slow),opacity 1.4s 1s}
+.gb-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:linear-gradient(var(--gold-l),var(--gold))}
+.gb-bow{position:absolute;left:50%;top:-30px;width:70px;height:34px;margin-left:-35px}
+.gb-bow::before,.gb-bow::after{content:"";position:absolute;top:4px;width:34px;height:28px;border:5px solid var(--gold-l);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gb-bow::before{left:0;transform:rotate(-20deg)}
+.gb-bow::after{right:0;transform:rotate(20deg)}
+.gb-hint{position:absolute;left:0;right:0;bottom:-40px;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);animation:breathe 3s infinite}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.giftbox.open{animation:none;pointer-events:none}
+.giftbox.open .gb-lid{transform:translateY(-90px) rotate(-18deg);opacity:0}
+.giftbox.open .gb-body,.giftbox.open .gb-ribbon{transition:opacity 1.2s 1.2s,transform 1.6s 1.2s var(--slow);opacity:0;transform:scale(.8)}
+.giftbox.open .gb-hint{display:none}
+.giftbox.gone{display:none}
+.bank-cards{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,320px));justify-content:center;gap:24px}
+.bank-cards.show{display:grid}
+.bank{background:var(--card) var(--noise);color:var(--ink);border-radius:18px;padding:26px 24px;opacity:0;transform:translateY(40px) scale(.95);filter:blur(8px);transition:all 2s var(--slow)}
+.bank.in{opacity:1;transform:none;filter:none}
+.bank .owner{font-family:var(--script);font-size:40px;color:var(--olive);line-height:1}
+.bank .qr{width:180px;height:180px;margin:14px auto;border-radius:12px;background:#fff;padding:8px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(184,151,90,.3)}
+.bank .qr img{width:100%;height:100%;object-fit:contain}
+.bank .qr .noqr{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.06em;padding:10px}
+.bank .bname{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.bank .acc{font-size:26px;font-weight:600;letter-spacing:.08em;margin:2px 0}
+.bank .holder{font-family:var(--sans);font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.bank .btn{margin-top:14px}

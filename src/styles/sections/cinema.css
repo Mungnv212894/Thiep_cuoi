@@ -1,0 +1,30 @@
+/* =========================================================
+   CINEMA — trình chiếu điện ảnh slow-motion
+   ========================================================= */
+.cinema{position:relative;height:min(92vh,820px);min-height:440px;background:#0d0f0c;overflow:hidden}
+.cinema-stage{position:absolute;inset:0}
+.cinema-slide{position:absolute;inset:0;opacity:0;transition:opacity 2.8s var(--silk)}
+.cinema-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.cinema-slide.on{opacity:1}
+.cinema-slide.on img{animation:kb1 9s linear forwards}
+.cinema-slide.on.alt img{animation:kb2 9s linear forwards}
+@keyframes kb1{from{transform:scale(1.18) translate3d(-2%,1%,0)}to{transform:scale(1.04) translate3d(1.5%,-1%,0)}}
+@keyframes kb2{from{transform:scale(1.04) translate3d(2%,0,0)}to{transform:scale(1.2) translate3d(-1.5%,-1.5%,0)}}
+.cinema-bars::before,.cinema-bars::after{content:"";position:absolute;left:0;right:0;height:8%;background:#0d0f0c;z-index:2}
+.cinema-bars::before{top:0}
+.cinema-bars::after{bottom:0}
+.cinema::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,transparent 50%,rgba(0,0,0,.55));pointer-events:none}
+.cinema-cap{position:absolute;left:0;right:0;bottom:15%;text-align:center;z-index:3;color:#fff;padding:0 16px}
+.cinema-cap .script{display:inline-block;font-size:clamp(44px,7vw,84px);text-shadow:0 4px 30px rgba(0,0,0,.5);transition:opacity 1.6s var(--slow),transform 2s var(--slow),filter 1.6s}
+.cinema-cap .script.out{opacity:0;transform:translateY(20px);filter:blur(8px)}
+.cinema-dots{position:absolute;bottom:10%;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.cinema-dots button{width:34px;height:14px;position:relative}
+.cinema-dots button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:rgba(255,255,255,.3)}
+.cinema-dots button.on::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#fff;transform-origin:left;animation:fill var(--cinema-interval,6.5s) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Điện thoại: khung 4:5 thay vì gần full màn hình → ảnh ngang vẫn giữ được cả cô dâu lẫn chú rể */
+@media (max-width:600px){
+  .cinema{height:auto;min-height:0;aspect-ratio:4/5}
+  .cinema-cap{bottom:13%}
+  .cinema-cap .script{font-size:clamp(38px,11vw,56px)}
+}

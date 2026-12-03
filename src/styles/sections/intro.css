@@ -1,0 +1,55 @@
+/* =========================================================
+   INTRO — phong bì & con dấu sáp
+   ========================================================= */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#efe6d3;overflow:hidden;
+  transition:opacity 2s var(--silk),transform 2.4s var(--silk),filter 2s var(--silk)}
+.intro-bg{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,#34452f 0%,#1a2418 70%,#121a11 100%)}
+.intro-bg::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.8}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.intro-inner{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;padding:24px}
+.intro-kicker{font-family:var(--sans);font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-l);opacity:0;animation:fadeUp 2s var(--slow) .3s forwards}
+.intro-names{font-family:var(--script);font-weight:400;font-size:clamp(42px,8vw,72px);line-height:1.15;margin:6px 0 2px;opacity:0;animation:fadeUp 2.4s var(--slow) .6s forwards}
+.intro-names em{font-style:normal;color:var(--gold-l);font-size:.7em;padding:0 .1em}
+.intro-date{font-family:var(--sans);font-size:12px;letter-spacing:.4em;color:#cdbf9f;opacity:0;animation:fadeUp 2s var(--slow) 1s forwards}
+
+.envelope{--w:min(360px,82vw);width:var(--w);height:calc(var(--w) * .66);position:relative;margin:38px 0 28px;perspective:1400px;
+  opacity:0;animation:envIn 2.6s var(--slow) 1.2s forwards}
+.env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:6px}
+.env-back{background:#e4d6ba;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
+.env-front{background:linear-gradient(160deg,#f3e8d2,#e6d6b6);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.env-front::before,.env-flap::before{content:"";position:absolute;inset:0;background:var(--noise)}
+.env-flap{background:linear-gradient(180deg,#efe2c6,#dccaa5);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top center;z-index:4;transition:transform 2s var(--silk)}
+.env-letter{position:absolute;left:6%;right:6%;top:7%;height:86%;z-index:2;background:var(--card) var(--noise);border-radius:4px;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;
+  box-shadow:0 0 0 1px rgba(184,151,90,.4) inset,0 0 0 6px var(--card) inset,0 0 0 7px rgba(184,151,90,.35) inset;
+  transition:transform 2.2s var(--silk)}
+.letter-kicker{font-family:var(--sans);font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold-d)}
+.letter-guest{font-family:var(--script);font-size:clamp(30px,7vw,40px);line-height:1.1;color:var(--wine)}
+.letter-line{font-style:italic;font-size:15px;color:var(--muted)}
+.env-seal{position:absolute;left:50%;top:60%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:5;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b23a3a,var(--wine) 55%,var(--wine-d));
+  box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25);
+  display:grid;place-items:center;color:#f0d9a8;font-family:var(--script);font-size:20px;
+  transition:transform 1.2s var(--slow),opacity 1s ease;animation:sealPulse 3.2s ease-in-out 3.5s infinite}
+.env-seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(240,217,168,.55)}
+.env-to{position:absolute;left:0;right:0;bottom:9%;z-index:4;text-align:center;color:var(--gold-d);pointer-events:none;transition:opacity 1s}
+.env-to small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.4em;text-transform:uppercase}
+.env-to b{font-family:var(--script);font-weight:400;font-size:clamp(22px,5vw,28px);color:var(--wine);line-height:1.1}
+#intro.s2 .env-to{opacity:0}
+.intro-cta{font-family:var(--sans);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#e9dcbf;padding:12px 26px;border:1px solid rgba(220,195,142,.45);border-radius:999px;
+  opacity:0;animation:fadeUp 2s var(--slow) 2.6s forwards;transition:background .8s,border-color .8s}
+.intro-cta:hover{background:rgba(220,195,142,.12);border-color:var(--gold-l)}
+.intro-cta span{animation:breathe 3s ease-in-out infinite}
+
+/* Trình tự mở (JS thêm class s1 → s5) */
+#intro.s1 .env-seal{transform:scale(1.35) rotate(-20deg);opacity:0;animation:none}
+#intro.s1 .intro-cta{opacity:0!important;transition:opacity .8s}
+#intro.s2 .env-flap{transform:rotateX(180deg)}
+#intro.s3 .env-flap{z-index:1}
+#intro.s4 .env-letter{transform:translateY(-62%) scale(1.04)}
+#intro.s4 .envelope{translate:0 70px}
+.envelope{transition:translate 2.2s var(--silk)}
+#intro.s5{opacity:0;transform:scale(1.12);filter:blur(8px);pointer-events:none}
+
+@keyframes envIn{from{opacity:0;transform:translateY(60px) rotateX(18deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes sealPulse{0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.4),0 0 0 0 rgba(220,195,142,0)}50%{box-shadow:0 6px 14px rgba(0,0,0,.4),0 0 0 12px rgba(220,195,142,.12)}}

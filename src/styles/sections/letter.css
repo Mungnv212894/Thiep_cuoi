@@ -1,0 +1,11 @@
+/* =========================================================
+   LỜI NGỎ
+   ========================================================= */
+.quote p{font-size:clamp(26px,4vw,38px);font-style:italic;font-weight:300;line-height:1.35;color:var(--olive)}
+.quote p::before{content:"“";display:block;font-family:var(--script);font-size:90px;line-height:.6;color:var(--gold);margin-bottom:6px}
+.quote cite{display:block;margin-top:16px;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:40px auto}
+.divider::before,.divider::after{content:"";width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.divider svg{width:18px;height:18px;fill:var(--gold);animation:beat 2.4s ease-in-out infinite}
+.story{font-size:21px;color:var(--muted);max-width:620px;margin:auto}

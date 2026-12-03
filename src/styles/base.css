@@ -1,0 +1,72 @@
+/* =========================================================
+   BASE — reset, layout, typography, reveal, buttons
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{font-family:var(--serif);color:var(--ink);background:var(--forest);font-size:19px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.center{text-align:center}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto;position:relative;z-index:2}
+.wrap.narrow{width:min(760px,100% - 32px)}
+.script{font-family:var(--script);font-weight:400}
+
+/* ---------- Reveal (slow motion) ---------- */
+[data-reveal]{opacity:0;transform:translate3d(0,46px,0);filter:blur(10px);
+  transition:opacity var(--reveal-time) var(--slow) var(--d,0s),transform calc(var(--reveal-time) + .4s) var(--slow) var(--d,0s),filter var(--reveal-time) var(--slow) var(--d,0s);will-change:opacity,transform}
+[data-reveal="left"]{transform:translate3d(-60px,0,0)}
+[data-reveal="right"]{transform:translate3d(60px,0,0)}
+[data-reveal="zoom"]{transform:scale(.9)}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+
+/* ---------- Section base ---------- */
+.sec{position:relative;padding:clamp(80px,12vw,140px) 0;overflow:hidden}
+.paper{background:var(--ivory) var(--noise)}
+.paper-2{background:var(--paper2) var(--noise)}
+.forest{background:radial-gradient(120% 80% at 50% 0%,#2c3a28 0%,var(--forest) 70%),var(--forest);color:#efe7d6}
+.forest::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.6;pointer-events:none}
+.sec-head{margin-bottom:clamp(36px,6vw,64px)}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+.eyebrow.light{color:var(--gold-l)}
+.title{font-family:var(--script);font-weight:400;font-size:clamp(54px,9vw,96px);line-height:1.05;color:var(--olive)}
+.title.light{color:#f4ecdc}
+.sub{color:var(--muted);font-style:italic;font-size:19px;margin-top:8px}
+.forest .sub{color:#cfc6b3}
+.lunar{font-style:italic;color:var(--muted);font-size:17px}
+.lunar.light{color:#d8cdb6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:stretch}
+.card{background:var(--card) var(--noise);border-radius:18px;padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -36px rgba(60,45,20,.5),0 0 0 1px rgba(184,151,90,.25) inset}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border-radius:999px;
+  background:var(--olive);color:#f4ecdc;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  border:1px solid var(--olive);transition:all .8s var(--slow);position:relative;overflow:hidden}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1.4s var(--slow)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{background:var(--gold-d);border-color:var(--gold-d);transform:translateY(-2px)}
+.btn.small{padding:10px 18px;font-size:11px;letter-spacing:.14em}
+.btn.ghost{background:transparent;color:var(--olive)}
+.btn.ghost:hover{color:#fff}
+.btn.full{width:100%}
+
+/* ---------- Botanical line art ---------- */
+.sprig{position:absolute;width:min(340px,48vw);height:auto;aspect-ratio:2/1;fill:none;stroke:var(--sage);stroke-width:1.2;opacity:.75;pointer-events:none}
+.sprig use{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 5s var(--silk)}
+.sprig.in use{stroke-dashoffset:0}
+.sprig-l{left:-30px;top:40px;transform:rotate(8deg)}
+.sprig-r{right:-30px;bottom:30px;transform:scaleX(-1) rotate(8deg)}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:860px){.two-col{grid-template-columns:1fr}}
+@media (max-width:600px){body{font-size:18px}.sec{padding:84px 0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.4s!important}
+}

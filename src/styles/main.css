@@ -1,0 +1,23 @@
+/* =========================================================
+   THIỆP CƯỚI — điểm vào CSS
+   Thêm section mới: tạo file trong sections/ rồi @import ở đây.
+   ========================================================= */
+@import url("tokens.css");
+@import url("base.css");
+
+@import url("components/ui.css");
+@import url("components/effects.css");
+
+@import url("sections/intro.css");
+@import url("sections/hero.css");
+@import url("sections/letter.css");
+@import url("sections/invite.css");
+@import url("sections/vinyl.css");
+@import url("sections/cinema.css");
+@import url("sections/book.css");
+@import url("sections/album.css");
+@import url("sections/party.css");
+@import url("sections/where.css");
+@import url("sections/timeline.css");
+@import url("sections/gift.css");
+@import url("sections/thanks.css");

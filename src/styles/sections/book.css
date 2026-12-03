@@ -1,0 +1,80 @@
+/* =========================================================
+   CUỐN ALBUM LẬT TRANG 3D
+   ========================================================= */
+.book-sec{background:radial-gradient(90% 70% at 50% 40%,#f3ead8,var(--paper2) 70%) ,var(--paper2)}
+.book-sec::before{content:"";position:absolute;inset:0;background:var(--noise);pointer-events:none}
+.book-stage{perspective:2400px;display:flex;justify-content:center;padding:10px 0 30px}
+.book{--pw:min(380px,45vw);--flip:1.6s;width:calc(var(--pw) * 2);height:calc(var(--pw) * 1.36);position:relative;
+  transform-style:preserve-3d;transition:transform 1.6s var(--silk);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.book[data-state=closed]{transform:translateX(-25%)}
+.book[data-state=end]{transform:translateX(25%)}
+/* bóng dưới sách */
+.book::after{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:30px;background:radial-gradient(50% 50% at 50% 50%,rgba(40,30,15,.35),transparent 70%);filter:blur(4px);transform:translateZ(-1px)}
+
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform var(--flip) cubic-bezier(.645,.045,.355,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf.peek:not(.moving):not(.flipped):hover{transform:rotateY(-9deg)}
+.leaf.peek.flipped:not(.moving):hover{transform:rotateY(-171deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px 8px 8px 2px;
+  box-shadow:0 18px 40px -18px rgba(40,30,15,.55)}
+.face.back{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+/* bóng gáy sách */
+.face.front::after,.face.back::after{content:"";position:absolute;top:0;bottom:0;width:14%;pointer-events:none}
+.face.front::after{left:0;background:linear-gradient(90deg,rgba(60,40,15,.28),rgba(60,40,15,.06) 40%,transparent)}
+.face.back::after{right:0;background:linear-gradient(270deg,rgba(60,40,15,.28),rgba(60,40,15,.06) 40%,transparent)}
+/* ánh sáng lướt khi lật */
+.face::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45) 45%,rgba(0,0,0,.18) 60%,transparent)}
+.leaf.moving .face::before{animation:pageLight var(--flip) ease-in-out}
+@keyframes pageLight{0%,100%{opacity:0;transform:translateX(-30%)}50%{opacity:1;transform:translateX(30%)}}
+
+.page{position:absolute;inset:0;background:#fbf7ee var(--noise)}
+
+/* --- Bìa --- */
+.page.cover{background:radial-gradient(120% 90% at 30% 20%,#3d4d36,#26331f 60%,#1b2516);color:var(--gold-l)}
+.page.cover::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.9;mix-blend-mode:overlay}
+.cover-frame{position:absolute;inset:7%;border:1px solid rgba(220,195,142,.65);outline:1px solid rgba(220,195,142,.35);outline-offset:-7px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8%}
+.cv-kicker{font-family:var(--sans);font-size:clamp(7px,1.1vw,11px);letter-spacing:.42em;text-transform:uppercase;opacity:.85}
+.cv-names{font-family:var(--script);font-size:clamp(30px,5.4vw,64px);line-height:1;display:flex;flex-direction:column;align-items:center}
+.cv-names i{font-style:normal;font-size:.55em;margin:.05em 0}
+.cv-heart svg{width:clamp(12px,1.6vw,18px);height:auto;fill:var(--gold-l);animation:beat 2.4s ease-in-out infinite}
+.cv-date{font-family:var(--sans);font-size:clamp(8px,1.1vw,12px);letter-spacing:.35em}
+.cv-hint{position:absolute;bottom:9%;font-family:var(--sans);font-size:clamp(7px,.9vw,10px);letter-spacing:.3em;text-transform:uppercase;opacity:.7;animation:breathe 3s infinite}
+.cv-mono{font-family:var(--script);font-size:clamp(34px,5vw,60px)}
+/* chữ mạ vàng lấp lánh */
+.foil{background:linear-gradient(110deg,#b8975a 0%,#f3e2b0 22%,#c9a764 40%,#fff3cf 50%,#b8975a 62%,#e8cf93 80%,#b8975a 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:foil 6s linear infinite;padding:.08em .15em}
+@keyframes foil{from{background-position:100% 0}to{background-position:-150% 0}}
+
+/* --- Trang chữ --- */
+.text-page{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;gap:8px}
+.tp-kicker{font-family:var(--sans);font-size:clamp(7px,1vw,11px);letter-spacing:.4em;text-transform:uppercase;color:var(--gold-d)}
+.tp-script{font-family:var(--script);font-size:clamp(22px,3.4vw,40px);line-height:1.1;color:var(--olive)}
+.tp-script.big{font-size:clamp(30px,5vw,58px)}
+.tp-body{font-family:var(--serif);font-style:italic;font-size:clamp(11px,1.5vw,17px);line-height:1.5;color:var(--muted)}
+.tp-sign{font-family:var(--script);font-size:clamp(16px,2.2vw,26px);color:var(--wine);margin-top:6px}
+
+/* --- Trang ảnh --- */
+.pp-frame{position:absolute;left:11%;right:11%;top:9%;bottom:19%;background:#fff;padding:3.5%;box-shadow:0 8px 18px -8px rgba(40,30,15,.45);transform:rotate(var(--r,0deg))}
+.pp-frame img{width:100%;height:100%;object-fit:cover;filter:sepia(.08)}
+/* góc dán ảnh vintage */
+.pp-frame::before,.pp-frame::after{content:"";position:absolute;width:16%;aspect-ratio:1;background:linear-gradient(135deg,#c9b38a 50%,transparent 50%);opacity:.9}
+.pp-frame::before{top:-4px;left:-4px}
+.pp-frame::after{bottom:-4px;right:-4px;transform:rotate(180deg)}
+.pp-cap{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:var(--script);font-size:clamp(14px,2.2vw,26px);color:var(--olive);white-space:nowrap}
+.folio{position:absolute;bottom:3.5%;right:7%;font-family:var(--sans);font-size:clamp(7px,.9vw,10px);color:var(--muted);letter-spacing:.1em}
+.face.back .folio{right:auto;left:7%}
+
+/* --- Điều khiển --- */
+.book-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.book-ctrl .bk-nav{width:46px;height:46px;border-radius:50%;border:1px solid rgba(47,60,42,.4);display:grid;place-items:center;font-size:24px;color:var(--olive);transition:all .6s var(--slow)}
+.book-ctrl .bk-nav:hover:not(:disabled){background:var(--olive);color:#f6eedc}
+.book-ctrl .bk-nav:disabled{opacity:.3;cursor:default}
+.book-ctrl #bookPage{font-family:var(--sans);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);min-width:130px;text-align:center}
+.book-ctrl .btn{margin-left:6px}
+@media (max-width:600px){
+  .book{--pw:46vw}
+  .book-ctrl{gap:10px}
+  .book-ctrl .btn{margin:6px 0 0;width:100%;max-width:240px}
+}

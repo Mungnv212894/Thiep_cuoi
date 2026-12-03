@@ -1,0 +1,135 @@
+/* =====================================================================
+   CẤU HÌNH THIỆP CƯỚI — chỉ cần sửa file này
+   (Hướng dẫn chi tiết: mở huong-dan.html)
+
+   Các giá trị trong ngoặc tròn, ví dụ "(Họ tên bố chú rể)", là CHỖ TRỐNG
+   cần điền thông tin thật trước khi gửi thiệp.
+   ===================================================================== */
+window.WEDDING = {
+  /* ---------- Cô dâu & chú rể ---------- */
+  groom: { name: "Mừng", fullName: "Nguyễn Văn Mừng", role: "Trưởng nam" },
+  bride: { name: "Thu",  fullName: "Nguyễn Thị Thu",  role: "Quý nữ" },
+  monogram: "M & T",           // chữ trên con dấu sáp ở phong bì
+
+  /* Thứ tự hiển thị tên: "groom-first" (Mừng & Thu) hoặc "bride-first" */
+  nameOrder: "groom-first",
+
+  /* ---------- Gia đình hai bên ---------- */
+  families: {
+    groom: {
+      label: "Nhà trai",
+      father: "Nguyễn Tất Thành",
+      mother: "Lê Thị Chính",
+      address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Thành phố Hà Nội"
+    },
+    bride: {
+      label: "Nhà gái",
+      father: "Nguyễn Huy Sử",
+      mother: "Lưu Thúy Yên",
+      address: "Số nhà 3 Ngõ 2 Đường Đầm, Xóm Trại Thượng, Thôn Xuyên Dương, Xã Dân Hòa, Huyện Thanh Oai, Thành phố Hà Nội"
+    }
+  },
+
+  /* ---------- Hôn lễ ----------
+     datetime: năm-tháng-ngàyTgiờ:phút:giây+07:00
+     lunar: để trống "" thì thiệp tự tính ngày âm lịch */
+  ceremony: {
+    title: "Hôn lễ được cử hành tại",
+    place: "Tư gia",
+    datetime: "2026-12-27T13:00:00+07:00",
+    lunar: ""
+  },
+
+  /* ---------- Tiệc cưới ---------- */
+  party: {
+    datetime: "2026-12-27T09:00:00+07:00",
+    lunar: "",
+    placeName: "Tư gia",
+    address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Thành phố Hà Nội",
+    // Link chỉ đường (mở Google Maps). Để trống "" sẽ tự tạo từ địa chỉ.
+    mapLink: "https://goo.gl/maps/emosGWz3ALEicrs38",
+    // Từ khoá hoặc toạ độ "vĩ độ,kinh độ" để nhúng bản đồ. Để trống sẽ dùng địa chỉ.
+    mapQuery: "20.806682,105.752545",   // toạ độ ghim trên bản đồ
+    durationHours: 6        // dùng cho nút "Thêm vào lịch"
+  },
+
+  /* ---------- Lịch trình ngày cưới ----------
+     icon: welcome, toast, rings, car, heart */
+  schedule: [
+    { time: "09:00", title: "Đón khách & khai tiệc", icon: "toast" },
+    { time: "13:00", title: "Hôn lễ",                icon: "rings" }
+  ],
+
+  /* ---------- Lời ngỏ / trích dẫn ---------- */
+  quote: {
+    text: "Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
+    author: "Antoine de Saint-Exupéry"
+  },
+  story: "Từ những ngày thanh xuân rực rỡ, chúng mình đã tìm thấy nhau giữa muôn vàn người. Và hôm nay, chúng mình muốn được cùng nhau viết tiếp câu chuyện ấy — trước sự chứng kiến của những người thân yêu nhất.",
+
+  /* ---------- Ảnh ----------
+     Ảnh lớn đặt trong assets/photos, ảnh nhỏ (cùng tên) trong assets/thumbs.
+     Chỉ cần ghi tên file. */
+  photos: {
+    heroDesktop: "01.jpg",       // ảnh bìa trên máy tính (nên ảnh ngang)
+    heroMobile:  "06.jpg",       // ảnh bìa trên điện thoại (nên ảnh dọc)
+    invitation:  "20.jpg",       // ảnh trong khung vòm ở phần báo hỷ
+    polaroid:    "11.jpg",       // ảnh polaroid cạnh đĩa nhạc
+    countdown:   "10.jpg",       // nền phần đếm ngược
+    footer:      "21.jpg",       // nền phần cảm ơn cuối trang
+    // Trình chiếu điện ảnh (slow-motion) — nên dùng ảnh ngang
+    cinema: ["03.jpg", "14.jpg", "16.jpg", "18.jpg", "01.jpg"],
+    cinemaCaptions: ["Ngày đầu tiên", "Cùng nhau bước tiếp", "Lời hứa", "Mãi bên nhau", "Trăm năm hạnh phúc"],
+    // Cuốn album lật trang 3D — nên chọn 8–14 ảnh dọc
+    book: ["04.jpg","06.jpg","07.jpg","05.jpg","09.jpg","11.jpg","13.jpg","17.jpg","15.jpg","10.jpg","19.jpg","22.jpg"],
+    bookCaptions: ["Nàng thơ", "Khoảnh khắc", "Lời hứa", "Tay trong tay", "Bế em lên", "Thì thầm",
+                   "Nâng ly", "Nụ cười", "Ngày nắng", "Hạnh phúc", "Áo đỏ", "Nhà có hỷ"],
+    // Album ảnh (hiển thị theo thứ tự)
+    album: [
+      "06.jpg","04.jpg","01.jpg","07.jpg","05.jpg","08.jpg","03.jpg","02.jpg",
+      "09.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg",
+      "17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg"
+    ],
+    // Vùng khuôn mặt của từng ảnh, tính theo % (0 = mép trên/trái):
+    //   [đỉnh đầu, cằm]            ví dụ [13, 27]
+    //   [đỉnh đầu, cằm, tâm ngang] ví dụ [12, 32, 45], hữu ích cho ảnh ngang
+    // Mọi khung phải cắt ảnh (bìa, khung vòm, polaroid, sách, nền) tự căn để giữ trọn vùng này.
+    // Ảnh không khai báo dùng mặc định [15, 35].
+    focus: {
+      "01.jpg": [2, 22, 42],  "02.jpg": [39, 51, 47], "03.jpg": [12, 32, 50], "04.jpg": [13, 27, 45],
+      "05.jpg": [20, 33, 47], "06.jpg": [12, 32, 52], "07.jpg": [0, 28, 45],  "08.jpg": [12, 30, 52],
+      "09.jpg": [18, 34, 52], "10.jpg": [16, 35, 50], "11.jpg": [17, 34, 55], "12.jpg": [28, 40, 45],
+      "13.jpg": [9, 28, 45],  "14.jpg": [30, 46, 57], "15.jpg": [26, 39, 50], "16.jpg": [14, 40, 52],
+      "17.jpg": [12, 33, 52], "18.jpg": [15, 40, 45], "19.jpg": [8, 26, 45],  "20.jpg": [21, 34, 52],
+      "21.jpg": [22, 34, 61], "22.jpg": [4, 30, 47]
+    }
+  },
+
+  /* ---------- Nhạc nền ----------
+     Đặt file mp3 vào assets/music rồi ghi đường dẫn ở đây.
+     Để trống "" sẽ phát nhạc tự tạo (không cần file), chọn bằng preset:
+       "canon"    → Canon in D (Pachelbel) phối cho piano — mặc định
+       "musicbox" → giai điệu hộp nhạc */
+  music: {
+    src: "",                    // ví dụ: "assets/music/song.mp3"
+    preset: "canon",
+    title: "Canon in D",
+    artist: "Johann Pachelbel · Piano"
+  },
+
+  /* ---------- Hộp quà mừng ----------
+     Đang TẮT (không hiển thị số tài khoản). Muốn bật lại: xem huong-dan.html mục 5. */
+  gift: { enabled: false, accounts: [] },
+
+  /* ---------- Lời cuối ---------- */
+  thanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
+
+  /* ---------- Khác ---------- */
+  defaultGuest: "Quý khách",    // khi link không có ?to=
+  petals: true,                 // hiệu ứng cánh hoa rơi
+  effects: {
+    hearts: true,               // chạm vào chỗ trống → tim bay lên
+    sparkle: true,              // vệt lấp lánh theo chuột (máy tính)
+    progress: true              // thanh vàng báo vị trí cuộn trang
+  }
+};

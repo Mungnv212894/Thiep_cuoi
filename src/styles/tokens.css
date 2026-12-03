@@ -1,0 +1,28 @@
+/* =========================================================
+   DESIGN TOKENS — đổi màu, font, nhịp chuyển động tại đây
+   ========================================================= */
+:root{
+  /* Màu nền giấy */
+  --ivory:#f6f0e4; --paper2:#efe5d2; --card:#fbf7ee;
+  /* Chữ */
+  --ink:#2b2a24; --muted:#6f6b5d;
+  /* Xanh olive vintage */
+  --olive:#2f3c2a; --forest:#1d281b; --sage:#8e9b78;
+  /* Vàng ánh kim */
+  --gold:#b8975a; --gold-l:#dcc38e; --gold-d:#8d6f3a;
+  /* Đỏ Song Hỷ */
+  --wine:#8e1f22; --wine-d:#6d1517;
+
+  /* Font */
+  --script:"Great Vibes", "Segoe Script", cursive;
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Be Vietnam Pro", system-ui, sans-serif;
+
+  /* Chuyển động slow-motion */
+  --slow:cubic-bezier(.19,1,.22,1);
+  --silk:cubic-bezier(.65,.05,.36,1);
+  --reveal-time:1.8s;
+
+  /* Vân giấy */
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

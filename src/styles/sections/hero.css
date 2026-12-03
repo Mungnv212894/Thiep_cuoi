@@ -1,0 +1,31 @@
+/* =========================================================
+   HERO — ảnh bìa Ken Burns + tên hiện từng chữ
+   ========================================================= */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#111}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,35%);transform:scale(1.22);filter:brightness(.7) saturate(.9)}
+body.opened .hero-media img{animation:kenburns 22s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes kenburns{0%{transform:scale(1.22);filter:brightness(.55) saturate(.8) blur(4px)}18%{filter:brightness(.82) saturate(1) blur(0)}100%{transform:scale(1.02);filter:brightness(.85) saturate(1)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,14,.35) 0%,rgba(15,20,14,0) 30%,rgba(15,20,14,.15) 55%,rgba(15,20,14,.78) 100%)}
+.hero-content{position:absolute;left:0;right:0;bottom:clamp(70px,12vh,130px);text-align:center;padding:0 16px}
+.hero-kicker{font-family:var(--sans);font-size:12px;letter-spacing:.6em;text-transform:uppercase;color:var(--gold-l)}
+.hero-names{font-family:var(--script);font-weight:400;font-size:clamp(60px,9.5vw,140px);line-height:1;margin:14px 0 18px;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.hero-names .split{display:inline-block;white-space:nowrap}
+.hero-names .amp{display:inline-block;font-size:.55em;color:var(--gold-l);margin:0 .15em;opacity:0;transform:scale(.5) rotate(-20deg);transition:all 2.4s var(--slow) 2.4s}
+body.opened .hero-names .amp{opacity:1;transform:none}
+.split .ch{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(14px);transition:opacity 2.2s var(--slow),transform 2.6s var(--slow),filter 2.2s var(--slow)}
+body.opened .split .ch{opacity:1;transform:none;filter:none}
+.hero-date{display:inline-flex;align-items:center;gap:16px;font-family:var(--sans);font-size:13px;letter-spacing:.38em;text-transform:uppercase}
+.hero-date i{width:28px;height:1px;background:var(--gold-l)}
+.reveal-late{opacity:0;transform:translateY(20px);transition:all 2.4s var(--slow) 3s}
+body.opened .reveal-late{opacity:1;transform:none}
+.scroll-hint{position:absolute;left:50%;bottom:22px;width:24px;height:40px;margin-left:-12px;border:1px solid rgba(255,255,255,.6);border-radius:14px;opacity:0;transition:opacity 2s 4s}
+body.opened .scroll-hint{opacity:1}
+.scroll-hint span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:scrollDot 2.6s var(--silk) infinite}
+@keyframes scrollDot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@media (max-width:760px){
+  .hero-names .split{display:block}
+  .hero-names .amp{display:block;margin:-.1em 0}
+  .hero-date{gap:10px;font-size:11px;letter-spacing:.3em}
+  .hero-date i{width:16px}
+}

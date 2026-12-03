@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn sử dụng thiệp cưới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/pages/docs.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Hướng dẫn sử dụng</p>
+  <h1>Thiệp Cưới Online</h1>
+  <p class="lead">Mọi thứ bạn cần để chạy, chỉnh sửa và gửi thiệp — không cần biết lập trình.</p>
+  <nav class="quick">
+    <a href="./" target="_blank">Xem thiệp ↗</a>
+    <a href="tao-link.html">Tạo link mời</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <b>Mục lục</b>
+    <a href="#chay">1. Chạy thiệp</a>
+    <a href="#sua">2. Sửa thông tin</a>
+    <a href="#anh">3. Thay ảnh</a>
+    <a href="#nhac">4. Nhạc nền</a>
+    <a href="#qua">5. Hộp quà / QR</a>
+    <a href="#gui">6. Gửi thiệp cho khách</a>
+    <a href="#mang">7. Đưa lên Internet</a>
+    <a href="#mo-rong">8. Mở rộng (cho dev)</a>
+    <a href="#loi">9. Sự cố thường gặp</a>
+  </aside>
+
+  <main class="doc">
+    <section id="chay">
+      <h2>1. Chạy thiệp trên máy</h2>
+      <p>Cần <b>Python 3</b> (tải tại python.org, khi cài nhớ tick <i>"Add Python to PATH"</i>). Không cần cài thêm thư viện nào. Thiệp chỉ có frontend, không có cơ sở dữ liệu; server đi kèm chỉ để mở file đúng cách.</p>
+      <ol>
+        <li>Mở thư mục <code>thiep-cuoi</code>.</li>
+        <li>Nhấp đúp <code>start.bat</code> (Windows) — hoặc chạy <code>./start.sh</code> trên macOS/Linux.</li>
+        <li>Trình duyệt tự mở <code>http://localhost:8080</code>. Cửa sổ đen hiện các địa chỉ:</li>
+      </ol>
+      <pre>  ♥ Thiệp cưới đang chạy
+    Máy này      : http://localhost:8080
+    Cùng Wi-Fi   : http://192.168.1.10:8080     ← mở trên điện thoại
+    Tạo link mời : http://localhost:8080/tao-link.html</pre>
+      <p class="tip">Giữ cửa sổ đen mở trong suốt thời gian dùng thiệp. Đóng nó = tắt thiệp.</p>
+      <h3>Mở trên điện thoại</h3>
+      <ol>
+        <li>Điện thoại bắt <b>cùng mạng Wi-Fi</b> với máy tính đang chạy thiệp.</li>
+        <li>Mở Safari/Chrome trên điện thoại, gõ địa chỉ dòng <b>"Cùng Wi-Fi"</b> (dạng <code>http://192.168.x.x:8080</code>) — gõ đủ cả <code>http://</code> và <code>:8080</code>.</li>
+        <li>Lần đầu chạy, nếu Windows hỏi tường lửa cho Python → bấm <b>Allow / Cho phép</b>.</li>
+      </ol>
+      <p>Địa chỉ này có thể đổi khi máy tính kết nối lại Wi-Fi — luôn xem dòng "Cùng Wi-Fi" mới nhất trong cửa sổ đen.</p>
+      <p>Đổi cổng: <code>python server/server.py --port 9000</code>.</p>
+    </section>
+
+    <section id="sua">
+      <h2>2. Sửa thông tin cưới</h2>
+      <p>Mọi nội dung nằm trong <b>một file duy nhất</b>: <code>config.js</code>. Mở bằng Notepad / VS Code, sửa phần trong dấu ngoặc kép, lưu lại rồi tải lại trang (F5).</p>
+      <table>
+        <tr><th>Mục</th><th>Ý nghĩa</th></tr>
+        <tr><td><code>groom</code>, <code>bride</code></td><td>Tên gọi, họ tên đầy đủ, vai vế (Trưởng nam, Út nữ… hoặc để "Chú rể", "Cô dâu")</td></tr>
+        <tr><td><code>nameOrder</code></td><td><code>"bride-first"</code> = tên cô dâu trước (thiệp nhà gái), <code>"groom-first"</code> = chú rể trước</td></tr>
+        <tr><td><code>monogram</code></td><td>Chữ trên con dấu sáp đỏ của phong bì</td></tr>
+        <tr><td><code>families</code></td><td>Tên bố mẹ, địa chỉ hai bên</td></tr>
+        <tr><td><code>ceremony</code></td><td>Lễ thành hôn: nơi tổ chức, giờ, ngày âm lịch</td></tr>
+        <tr><td><code>party</code></td><td>Tiệc cưới: giờ, địa chỉ, bản đồ, link chỉ đường</td></tr>
+        <tr><td><code>schedule</code></td><td>Lịch trình ngày cưới. <code>icon</code>: welcome, toast, rings, car, heart</td></tr>
+        <tr><td><code>quote</code>, <code>story</code></td><td>Câu trích dẫn & lời ngỏ</td></tr>
+        <tr><td><code>thanks</code></td><td>Lời cảm ơn cuối thiệp</td></tr>
+        <tr><td><code>petals</code></td><td><code>false</code> để tắt cánh hoa rơi</td></tr>
+        <tr><td><code>effects</code></td><td><code>hearts</code> (chạm chỗ trống → tim bay), <code>sparkle</code> (lấp lánh theo chuột), <code>progress</code> (thanh vàng báo vị trí cuộn) — đặt <code>false</code> để tắt từng cái</td></tr>
+      </table>
+      <p><b>Ngày giờ</b> viết dạng <code>"2027-01-01T10:00:00+07:00"</code> (năm-tháng-ngày, chữ T, giờ:phút:giây, múi giờ VN). Đếm ngược, lịch tháng, nút "Thêm vào lịch" tự cập nhật theo. Để <code>lunar: ""</code> thì thiệp <b>tự tính ngày âm lịch</b>.</p>
+      <p>Các giá trị trong ngoặc tròn như <code>"(Họ tên bố chú rể)"</code> là chỗ trống — nhớ điền hết trước khi gửi thiệp.</p>
+      <p class="warn">Lưu ý giữ nguyên dấu phẩy <code>,</code> cuối mỗi dòng và dấu ngoặc kép. Nếu trang trắng sau khi sửa, khả năng cao là thiếu/thừa dấu phẩy.</p>
+    </section>
+
+    <section id="anh">
+      <h2>3. Thay ảnh</h2>
+      <p>Ảnh đã tối ưu nằm ở <code>assets/photos</code> (ảnh lớn ~1800px) và <code>assets/thumbs</code> (ảnh nhỏ ~900px, cùng tên). Ảnh gốc từ máy ảnh rất nặng (10MB+), nên luôn dùng script để thu nhỏ:</p>
+      <pre>pip install pillow
+python scripts/optimize_photos.py "D:/thu-muc-anh-goc"</pre>
+      <p>Script đánh số ảnh <code>01.jpg, 02.jpg…</code> và in sẵn danh sách để dán vào <code>photos.album</code> trong config. Thêm ảnh mới mà không ghi đè: <code>--start 23</code>.</p>
+      <p>Trong <code>config.js → photos</code> chọn ảnh cho từng vị trí:</p>
+      <ul>
+        <li><code>heroDesktop</code> — ảnh bìa trên máy tính (nên ngang), <code>heroMobile</code> — trên điện thoại (nên dọc)</li>
+        <li><code>invitation</code> — ảnh trong khung vòm phần báo hỷ</li>
+        <li><code>polaroid</code>, <code>countdown</code>, <code>footer</code> — ảnh polaroid, nền đếm ngược, nền lời cảm ơn</li>
+        <li><code>cinema</code> + <code>cinemaCaptions</code> — trình chiếu điện ảnh (nên ảnh ngang) và chú thích</li>
+        <li><code>book</code> + <code>bookCaptions</code> — <b>cuốn album lật trang 3D</b> (nên 8–14 ảnh dọc) và chú thích viết tay cho từng ảnh</li>
+        <li><code>album</code> — toàn bộ album dạng lưới, theo thứ tự hiển thị</li>
+      </ul>
+    </section>
+
+    <section id="nhac">
+      <h2>4. Nhạc nền</h2>
+      <p>Mặc định thiệp phát bản <b>Canon in D</b> (Pachelbel) cho piano, do code tự tạo nên không cần file. Muốn nghe hộp nhạc thì đặt <code>preset: "musicbox"</code>. Muốn dùng bài hát riêng:</p>
+      <ol>
+        <li>Chép file mp3 vào <code>assets/music/</code>, ví dụ <code>song.mp3</code>.</li>
+        <li>Trong config: <code>music: { src: "assets/music/song.mp3", title: "Tên bài", artist: "Ca sĩ" }</code></li>
+      </ol>
+      <p class="tip">Trình duyệt chỉ cho phát nhạc sau khi khách chạm — vì thế nhạc bắt đầu đúng lúc khách bấm mở phong bì.</p>
+    </section>
+
+    <section id="qua">
+      <h2>5. Hộp quà mừng & mã QR</h2>
+      <p>Trong <code>gift.accounts</code> điền tên chủ tài khoản, ngân hàng, số tài khoản. Có 2 cách hiện QR:</p>
+      <ul>
+        <li><b>Ảnh QR có sẵn</b> (chụp từ app ngân hàng): lưu vào <code>assets/</code> rồi ghi <code>qr: "assets/qr-codau.png"</code>.</li>
+        <li><b>Tự tạo VietQR</b>: điền <code>bankId</code> (mã ngân hàng, vd <code>vcb</code>, <code>tcb</code>, <code>mb</code>, <code>acb</code>…) và <code>account</code>; để <code>qr: ""</code>. Cần Internet.</li>
+      </ul>
+      <p>Không muốn hiện phần này: <code>gift: { enabled: false, … }</code>.</p>
+    </section>
+
+    <section id="gui">
+      <h2>6. Gửi thiệp cá nhân hoá cho từng khách</h2>
+      <p>Thêm <code>?to=Tên khách</code> vào cuối địa chỉ, tên sẽ hiện trên phong bì "Gửi tới…" và trên lá thư:</p>
+      <pre>http://192.168.1.10:8080/?to=Bạn Lan
+http://192.168.1.10:8080/?to=Anh Tuấn và gia đình</pre>
+      <p>Cách nhanh nhất: vào trang <a href="tao-link.html">Tạo link mời</a>, dán danh sách tên (mỗi dòng một người), bấm <b>Tạo link</b> rồi <b>Sao chép</b> — đã kèm sẵn lời mời để gửi qua Zalo/Messenger.</p>
+      <p>Tham số khác: <code>skip</code> (bỏ qua phong bì, tiện khi chỉnh sửa).</p>
+    </section>
+
+    <section id="mang">
+      <h2>7. Muốn khách ở xa cũng mở được?</h2>
+      <p>Chạy trên máy thì điện thoại phải <b>cùng mạng Wi-Fi</b>. Vì thiệp chỉ gồm file tĩnh, có thể đưa <b>nguyên thư mục</b> lên hosting tĩnh miễn phí để khách ở đâu cũng mở được, máy tính không cần bật:</p>
+      <ul>
+        <li><b>Netlify Drop</b>: kéo thả thư mục <code>thiep-cuoi</code> vào app.netlify.com/drop.</li>
+        <li><b>GitHub Pages</b>, <b>Cloudflare Pages</b>, <b>Vercel</b>: chọn "không có bước build".</li>
+      </ul>
+      <p>Có tên miền rồi thì dán vào ô "Địa chỉ gốc" ở trang <a href="tao-link.html">Tạo link mời</a>.</p>
+      <p class="warn">Ai có link cũng xem được ảnh và địa chỉ nhà — chỉ gửi link cho người được mời.</p>
+    </section>
+
+    <section id="mo-rong">
+      <h2>8. Mở rộng (dành cho lập trình viên)</h2>
+      <p>Chỉ có frontend, không có cơ sở dữ liệu hay API. Không có bước build — ES modules chạy thẳng trên trình duyệt. Cấu trúc:</p>
+      <pre>thiep-cuoi/
+├─ index.html            Markup thiệp
+├─ config.js             Toàn bộ nội dung (người dùng chỉ sửa file này)
+├─ tao-link.html         Tạo link mời · huong-dan.html: trang này
+├─ assets/               photos/ thumbs/ music/
+├─ src/
+│  ├─ js/
+│  │  ├─ main.js         Điểm vào: tạo ctx, chạy các section
+│  │  ├─ core/           config, dom, bus, format, lunar (âm lịch)
+│  │  ├─ effects/        reveal, smooth-scroll, parallax, particles, split-text, flourish, focus
+│  │  ├─ audio/          music (mp3) + piano/canon + music-box
+│  │  ├─ components/     lightbox
+│  │  └─ sections/       mỗi phần thiệp 1 file + index.js (registry)
+│  └─ styles/
+│     ├─ main.css        @import toàn bộ
+│     ├─ tokens.css      màu, font, nhịp chuyển động
+│     ├─ base.css        reset, reveal, nút
+│     ├─ components/     ui (lightbox, toast, nút nhạc), effects
+│     └─ sections/       CSS theo từng phần
+├─ server/server.py      Server tĩnh, chỉ phục vụ file (thư viện chuẩn)
+└─ scripts/optimize_photos.py</pre>
+      <h3>Thêm một phần mới (vd "Chuyện tình yêu")</h3>
+      <ol>
+        <li>Thêm <code>&lt;section id="love-story" class="sec paper"&gt;…&lt;/section&gt;</code> vào <code>index.html</code>. Gắn <code>data-reveal</code> (hoặc <code>="left|right|zoom"</code>) để có hiệu ứng hiện chậm, <code>data-k="khoa.trong.config"</code> để tự điền chữ.</li>
+        <li>Tạo <code>src/js/sections/love-story.js</code>:
+<pre>export default {
+  name: 'love-story',
+  init({ cfg, bus, music, smooth }) {
+    // cfg.raw = nội dung config.js
+  }
+};</pre></li>
+        <li>Thêm vào danh sách trong <code>src/js/sections/index.js</code>.</li>
+        <li>Tạo <code>src/styles/sections/love-story.css</code> và <code>@import</code> trong <code>main.css</code>.</li>
+      </ol>
+      <p>Đổi tông màu: sửa biến trong <code>src/styles/tokens.css</code>. Đổi tốc độ slow-motion: <code>--reveal-time</code>, <code>FLIP_MS</code>/<code>AUTO_MS</code> trong <code>sections/book.js</code>, các mốc <code>STEPS</code> trong <code>sections/intro.js</code>, <code>INTERVAL</code> trong <code>cinema.js</code>, <code>SLIDE_MS</code> trong <code>components/lightbox.js</code>.</p>
+      <p>Debug: mở Console, gõ <code>__wedding</code> để xem ctx.</p>
+    </section>
+
+    <section id="loi">
+      <h2>9. Sự cố thường gặp</h2>
+      <dl>
+        <dt>Mở file index.html trực tiếp thì trang trắng</dt>
+        <dd>Thiệp dùng ES modules nên phải chạy qua server — dùng <code>start.bat</code>.</dd>
+        <dt>Điện thoại không vào được địa chỉ "Cùng Wi-Fi"</dt>
+        <dd>Kiểm tra cùng mạng; lần đầu Windows hỏi tường lửa → chọn <i>Allow</i> cho Python (mạng Private).</dd>
+        <dt>Sửa config mà không thấy thay đổi</dt>
+        <dd>Nhấn Ctrl + F5. Nếu trang trắng: mở Console (F12) xem lỗi cú pháp trong config.js.</dd>
+        <dt>Bản đồ / phông chữ / QR không hiện</dt>
+        <dd>Các phần này tải từ Internet (Google Maps, Google Fonts, VietQR) — cần có mạng.</dd>
+        <dt>Không có tiếng nhạc</dt>
+        <dd>Nhạc chỉ phát sau khi bấm mở phong bì; kiểm tra điện thoại không ở chế độ im lặng. Bấm nút đĩa nhạc góc phải để bật/tắt.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+<footer class="foot">Chúc hai bạn trăm năm hạnh phúc ♥</footer>
+</body>
+</html>

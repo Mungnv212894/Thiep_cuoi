@@ -1,0 +1,43 @@
+/* =========================================================
+   BÁO HỶ — thiệp giấy, gia đình hai bên, ngày cưới
+   ========================================================= */
+.invite-card{position:relative;max-width:860px;margin:auto;background:var(--card) var(--noise);padding:clamp(48px,7vw,80px) clamp(20px,6vw,72px);text-align:center;
+  box-shadow:0 40px 80px -40px rgba(60,45,20,.45),0 0 0 1px rgba(184,151,90,.35) inset,0 0 0 12px var(--card) inset,0 0 0 13px rgba(184,151,90,.45) inset}
+.corner{position:absolute;width:56px;height:56px;border:1.5px solid var(--gold);opacity:.8}
+.corner.tl{top:22px;left:22px;border-right:0;border-bottom:0;border-top-left-radius:20px}
+.corner.tr{top:22px;right:22px;border-left:0;border-bottom:0;border-top-right-radius:20px}
+.corner.bl{bottom:22px;left:22px;border-right:0;border-top:0;border-bottom-left-radius:20px}
+.corner.br{bottom:22px;right:22px;border-left:0;border-top:0;border-bottom-right-radius:20px}
+.hy{font-family:"KaiTi","STKaiti","Noto Serif SC",serif;font-size:58px;line-height:1;color:var(--wine);margin-bottom:28px}
+.families{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px)}
+.family h4{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+.parents{font-size:20px;line-height:1.5}
+.parents b{font-weight:600;color:var(--olive)}
+.addr{font-size:15px;color:var(--muted);font-style:italic;margin-top:8px;line-height:1.45}
+.announce{margin:44px 0 30px;font-family:var(--sans);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);line-height:2}
+.announce strong{font-weight:500;color:var(--wine);letter-spacing:.22em}
+.couple{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,3vw,36px)}
+.person{display:flex;flex-direction:column;gap:2px}
+.role{font-family:var(--sans);font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-d)}
+.pname{font-family:var(--script);font-size:clamp(34px,5vw,52px);line-height:1.1;color:var(--olive)}
+.arch{width:clamp(150px,24vw,230px);aspect-ratio:3/4.3;border-radius:999px 999px 14px 14px;overflow:hidden;padding:6px;background:linear-gradient(var(--gold-l),var(--gold));box-shadow:0 24px 50px -24px rgba(80,20,20,.6)}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 10px 10px;transform:scale(1.12);transition:transform 6s var(--slow)}
+.arch.in img{transform:scale(1)}
+.cer-title{margin-top:44px;font-family:var(--sans);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.cer-place{font-size:30px;font-weight:600;color:var(--olive);text-transform:uppercase;letter-spacing:.06em;margin:6px 0}
+.cer-time{font-size:20px;color:var(--muted)}
+.cer-time b{color:var(--wine);font-weight:600}
+.dateblock{display:flex;align-items:center;justify-content:center;gap:22px;margin:22px 0 14px}
+.db-side{font-family:var(--sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--olive);padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);min-width:110px;line-height:1.7}
+.db-side b{font-weight:500}
+.db-day{font-family:var(--serif);font-size:84px;font-weight:500;line-height:1;color:var(--wine)}
+@media (max-width:640px){
+  .families{grid-template-columns:1fr;gap:28px}
+  .couple{grid-template-columns:1fr;gap:18px}
+  .couple .arch{order:-1;margin:auto}
+  .corner{width:34px;height:34px}
+  .corner.tl,.corner.tr{top:14px}.corner.bl,.corner.br{bottom:14px}
+  .corner.tl,.corner.bl{left:14px}.corner.tr,.corner.br{right:14px}
+  .db-side{min-width:86px;font-size:10px}
+  .db-day{font-size:64px}
+}

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thiệp Cưới</title>
+  <meta name="theme-color" content="#1f2a1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23b8975a' d='M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css">
+  <script src="config.js"></script>
+</head>
+<body class="locked">
+
+<!-- ============ BỘ LỌC & BIỂU TƯỢNG SVG DÙNG CHUNG ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sprig" viewBox="0 0 240 120">
+      <path d="M8 110 C60 90 120 70 232 14" />
+      <path d="M44 96 c-6-18 2-34 16-40 c2 16-4 30-16 40z" />
+      <path d="M44 96 c18 2 32-6 38-20 c-16-2-30 6-38 20z" />
+      <path d="M88 78 c-4-18 4-32 18-38 c2 16-6 30-18 38z" />
+      <path d="M88 78 c18 2 30-6 36-20 c-16-2-28 6-36 20z" />
+      <path d="M134 58 c-2-16 6-28 18-32 c0 14-6 26-18 32z" />
+      <path d="M134 58 c16 2 28-6 32-18 c-14-2-26 6-32 18z" />
+      <path d="M178 38 c0-14 6-24 16-28 c0 12-6 22-16 28z" />
+      <path d="M178 38 c14 0 22-6 26-16 c-12 0-22 6-26 16z" />
+      <circle cx="232" cy="14" r="3" />
+      <circle cx="214" cy="22" r="2" />
+    </symbol>
+    <symbol id="heart" viewBox="0 0 64 64"><path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z"/></symbol>
+    <symbol id="ic-welcome" viewBox="0 0 48 48"><path d="M10 40V22l14-12 14 12v18M18 40V28h12v12M4 26 24 8l20 18"/></symbol>
+    <symbol id="ic-toast" viewBox="0 0 48 48"><path d="M14 6h8l-1 14a5 5 0 0 1-6 0zM26 6h8l1 14a5 5 0 0 1-6 0zM18 22v16M30 22v16M13 40h10M25 40h10M22 4l2-3M36 8l3-2"/></symbol>
+    <symbol id="ic-rings" viewBox="0 0 48 48"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="28" r="11"/><path d="m14 10 4-5 4 5-4 4z"/></symbol>
+    <symbol id="ic-car" viewBox="0 0 48 48"><path d="M6 30v-6l5-9h26l5 9v6zM6 30v6h6v-6M36 30v6h6v-6M11 24h26"/><circle cx="14" cy="30" r="2"/><circle cx="34" cy="30" r="2"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 48 48"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ MÀN HÌNH PHONG BÌ ============ -->
+<section id="intro" aria-label="Mở thiệp">
+  <div class="intro-bg"></div>
+  <canvas id="dust"></canvas>
+  <div class="intro-inner">
+    <p class="intro-kicker">Wedding Invitation</p>
+    <h1 class="intro-names"><span data-k="first"></span> <em>&amp;</em> <span data-k="second"></span></h1>
+    <p class="intro-date" data-k="shortDate"></p>
+
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span class="letter-kicker">Thân mời</span>
+        <span class="letter-guest" data-k="guest"></span>
+        <span class="letter-line">đến dự buổi tiệc chung vui cùng gia đình</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-to"><small>Gửi tới</small><b data-k="guest"></b></div>
+      <div class="env-flap"></div>
+      <button class="env-seal" id="openBtn" aria-label="Mở thiệp">
+        <span data-k="monogram"></span>
+      </button>
+    </div>
+
+    <button class="intro-cta" id="openBtn2"><span>Chạm để mở thiệp</span></button>
+  </div>
+</section>
+
+<!-- ============ NỘI DUNG THIỆP ============ -->
+<main id="site">
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 760px)" id="heroMobile">
+        <img id="heroImg" alt="Ảnh cưới">
+      </picture>
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="hero-kicker reveal-late">Save the date</p>
+      <h2 class="hero-names">
+        <span class="split" data-k="first"></span>
+        <span class="amp">&amp;</span>
+        <span class="split" data-k="second"></span>
+      </h2>
+      <div class="hero-date reveal-late">
+        <span data-k="dowShort"></span><i></i><span data-k="dotDate"></span><i></i><span data-k="timeStr"></span>
+      </div>
+    </div>
+    <a href="#letter" class="scroll-hint" aria-label="Cuộn xuống"><span></span></a>
+  </header>
+
+  <!-- LỜI NGỎ -->
+  <section id="letter" class="sec paper">
+    <svg class="sprig sprig-l draw" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="sprig sprig-r draw" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap narrow center">
+      <p class="eyebrow" data-reveal>Our Love Story</p>
+      <blockquote class="quote" data-reveal style="--d:.2s">
+        <p data-k="quote.text"></p>
+        <cite data-k="quote.author"></cite>
+      </blockquote>
+      <div class="divider" data-reveal style="--d:.4s"><svg><use href="#heart"/></svg></div>
+      <p class="story" data-reveal style="--d:.5s" data-k="story"></p>
+    </div>
+  </section>
+
+  <!-- BÁO HỶ -->
+  <section id="invite" class="sec paper-2">
+    <div class="wrap">
+      <div class="invite-card" data-reveal="zoom">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="hy" aria-hidden="true">囍</div>
+        <div class="families">
+          <div class="family" data-reveal="left">
+            <h4 data-k="families.bride.label"></h4>
+            <p class="parents">Ông <b data-k="families.bride.father"></b><br>Bà <b data-k="families.bride.mother"></b></p>
+            <p class="addr" data-k="families.bride.address"></p>
+          </div>
+          <div class="family" data-reveal="right">
+            <h4 data-k="families.groom.label"></h4>
+            <p class="parents">Ông <b data-k="families.groom.father"></b><br>Bà <b data-k="families.groom.mother"></b></p>
+            <p class="addr" data-k="families.groom.address"></p>
+          </div>
+        </div>
+
+        <p class="announce" data-reveal>Trân trọng báo tin<br><strong>Lễ thành hôn của con chúng tôi</strong></p>
+
+        <div class="couple">
+          <div class="person" data-reveal="left">
+            <span class="role" data-k="firstRole"></span>
+            <span class="pname" data-k="firstFull"></span>
+          </div>
+          <figure class="arch" data-reveal="zoom" style="--d:.2s">
+            <img id="inviteImg" alt="Cô dâu chú rể" loading="lazy">
+          </figure>
+          <div class="person" data-reveal="right">
+            <span class="role" data-k="secondRole"></span>
+            <span class="pname" data-k="secondFull"></span>
+          </div>
+        </div>
+
+        <p class="cer-title" data-reveal data-k="ceremony.title"></p>
+        <p class="cer-place" data-reveal data-k="ceremony.place"></p>
+        <p class="cer-time" data-reveal>Vào lúc <b data-k="cerTime"></b></p>
+        <div class="dateblock" data-reveal="zoom">
+          <span class="db-side" data-k="cerDow"></span>
+          <span class="db-day" data-k="cerDay"></span>
+          <span class="db-side">Tháng <b data-k="cerMonth"></b><br><b data-k="cerYear"></b></span>
+        </div>
+        <p class="lunar" data-reveal data-k="ceremony.lunar"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLAROID + ĐĨA NHẠC (cảm hứng vintage) -->
+  <section id="vinyl" class="sec forest">
+    <div class="leaf-shadow" aria-hidden="true"></div>
+    <div class="wrap vinyl-grid">
+      <div class="polaroid-stack" data-reveal="left">
+        <div class="record"><div class="record-disc"><div class="record-label"><span data-k="monogram"></span></div></div></div>
+        <figure class="polaroid">
+          <span class="tape"></span>
+          <div class="ph" id="polaroidPh"></div>
+          <figcaption data-k="polaroidCaption"></figcaption>
+        </figure>
+      </div>
+      <div class="player-card" data-reveal="right">
+        <p class="eyebrow light">Now playing</p>
+        <h3 class="script">Album Ảnh Cưới</h3>
+        <p class="pc-sub">Mời bạn bật nhạc, thả chậm nhịp và cùng chúng mình xem lại những khoảnh khắc đẹp nhất.</p>
+        <div class="track">
+          <div class="track-meta"><b data-k="music.title"></b><span data-k="music.artist"></span></div>
+          <div class="track-bar"><span id="trackFill"></span></div>
+          <div class="track-ctrl">
+            <button class="tc-btn" id="tcPrev" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button class="tc-btn big" id="tcPlay" aria-label="Phát / dừng nhạc"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+            <button class="tc-btn" id="tcNext" aria-label="Ảnh tiếp"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRÌNH CHIẾU ĐIỆN ẢNH -->
+  <section id="cinema" class="cinema" aria-label="Trình chiếu">
+    <div class="cinema-stage" id="cinemaStage"></div>
+    <div class="cinema-bars"></div>
+    <div class="cinema-cap"><span class="script" id="cinemaCap"></span></div>
+    <div class="cinema-dots" id="cinemaDots"></div>
+  </section>
+
+  <!-- CUỐN ALBUM LẬT TRANG -->
+  <section id="book" class="sec book-sec">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" data-reveal>Lật giở kỷ niệm</p>
+        <h2 class="title" data-reveal style="--d:.15s">Cuốn Album</h2>
+        <p class="sub" data-reveal style="--d:.3s">Chạm vào trang bên phải để lật tiếp, bên trái để quay lại · trên điện thoại có thể vuốt</p>
+      </div>
+      <div class="book-stage" data-reveal="zoom"><div class="book" id="bookEl" role="button" aria-label="Cuốn album ảnh, chạm để lật trang"></div></div>
+      <div class="book-ctrl" data-reveal>
+        <button class="bk-nav" id="bookPrev" aria-label="Trang trước">&#8249;</button>
+        <span id="bookPage"></span>
+        <button class="bk-nav" id="bookNext" aria-label="Trang sau">&#8250;</button>
+        <button class="btn small ghost" id="bookAuto">▶ Tự lật trang</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section id="album" class="sec paper">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" data-reveal>Khoảnh khắc</p>
+        <h2 class="title" data-reveal style="--d:.15s">Album Ảnh</h2>
+        <p class="sub" data-reveal style="--d:.3s">Chạm vào ảnh để xem lớn · bấm <b>Trình chiếu chậm</b> để thưởng thức</p>
+      </div>
+      <div class="masonry" id="gallery"></div>
+      <div class="center" data-reveal><button class="btn" id="slowShowBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Trình chiếu chậm</button></div>
+    </div>
+  </section>
+
+  <!-- TIỆC CƯỚI + ĐẾM NGƯỢC -->
+  <section id="party" class="sec photo-bg">
+    <div class="pbg" data-parallax="0.18"><img id="countdownImg" alt="" loading="lazy"></div>
+    <div class="wrap center party-inner">
+      <p class="eyebrow light" data-reveal>Thông tin tiệc cưới</p>
+      <h2 class="title light" data-reveal style="--d:.15s">Tiệc Cưới</h2>
+      <p class="party-line" data-reveal style="--d:.25s">Tiệc cưới sẽ diễn ra vào lúc</p>
+      <p class="party-time" data-reveal="zoom" style="--d:.35s" data-k="partyTime"></p>
+      <p class="party-date" data-reveal style="--d:.45s"><span data-k="partyDow"></span> · <span data-k="partyDate"></span></p>
+      <p class="lunar light" data-reveal style="--d:.5s" data-k="party.lunar"></p>
+
+      <div class="countdown" data-reveal style="--d:.6s" id="countdown">
+        <div><b data-u="d">00</b><span>Ngày</span></div>
+        <div><b data-u="h">00</b><span>Giờ</span></div>
+        <div><b data-u="m">00</b><span>Phút</span></div>
+        <div><b data-u="s">00</b><span>Giây</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỊCH + ĐỊA ĐIỂM -->
+  <section id="where" class="sec paper-2">
+    <div class="wrap two-col">
+      <div class="cal-card" data-reveal="left">
+        <h3 class="cal-title" data-k="calTitle"></h3>
+        <div class="cal-grid" id="calendar"></div>
+        <div class="cal-actions">
+          <a class="btn small" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
+          <button class="btn small ghost" id="icsBtn">Tải file lịch (.ics)</button>
+        </div>
+      </div>
+      <div class="map-card" data-reveal="right">
+        <p class="eyebrow">Địa điểm</p>
+        <h3 class="map-place" data-k="party.placeName"></h3>
+        <p class="map-addr" data-k="party.address"></p>
+        <div class="map-frame"><iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="btn" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Chỉ đường</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỊCH TRÌNH -->
+  <section id="schedule" class="sec forest">
+    <div class="wrap narrow">
+      <div class="sec-head center">
+        <p class="eyebrow light" data-reveal>Wedding Day</p>
+        <h2 class="title light" data-reveal style="--d:.15s">Lịch Trình</h2>
+      </div>
+      <div class="timeline" id="timeline"><div class="tl-line"><span id="tlFill"></span></div></div>
+    </div>
+  </section>
+
+  <!-- HỘP QUÀ -->
+  <section id="gift" class="sec forest">
+    <div class="wrap center">
+      <div class="sec-head center">
+        <p class="eyebrow light" data-reveal>Gửi yêu thương</p>
+        <h2 class="title light" data-reveal style="--d:.15s">Hộp Quà Mừng</h2>
+      </div>
+      <button class="giftbox" id="giftbox" data-reveal="zoom" aria-label="Mở hộp quà">
+        <span class="gb-lid"><span class="gb-bow"></span></span>
+        <span class="gb-body"></span>
+        <span class="gb-ribbon"></span>
+        <span class="gb-hint">Chạm để mở</span>
+      </button>
+      <div class="bank-cards" id="bankCards"></div>
+    </div>
+  </section>
+
+  <!-- CẢM ƠN -->
+  <footer id="thanks" class="thanks">
+    <div class="pbg" data-parallax="0.12"><img id="footerImg" alt="" loading="lazy"></div>
+    <div class="thanks-inner center">
+      <h2 class="script big" data-reveal>Thank you</h2>
+      <p class="thanks-text" data-reveal style="--d:.2s" data-k="thanks"></p>
+      <p class="thanks-names" data-reveal style="--d:.4s"><span data-k="first"></span> &amp; <span data-k="second"></span></p>
+    </div>
+  </footer>
+</main>
+
+<!-- NÚT NHẠC NỔI -->
+<button id="musicBtn" class="music-btn" aria-label="Bật / tắt nhạc">
+  <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <div class="lb-bg"></div>
+  <div class="lb-imgs"><img class="lb-img" id="lbImg" alt=""></div>
+  <button class="lb-close" id="lbClose" aria-label="Đóng">&times;</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Ảnh trước">&#8249;</button>
+  <button class="lb-nav next" id="lbNext" aria-label="Ảnh tiếp">&#8250;</button>
+  <div class="lb-bar">
+    <span id="lbCount"></span>
+    <button id="lbPlay" class="lb-play">▶ Trình chiếu chậm</button>
+  </div>
+  <div class="lb-progress"><span id="lbProg"></span></div>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="src/js/main.js"></script>
+<noscript><p style="padding:40px;text-align:center;color:#fff">Vui lòng bật JavaScript để xem thiệp.</p></noscript>
+</body>
+</html>
