@@ -53,6 +53,22 @@ export function createMusic(cfg, bus) {
     bus.emit('music:change', { playing });
   };
 
+  // Trình duyệt di động có thể chặn phát lại khi khách quay về từ nền (Zalo, khoá màn hình...).
+  // Khi đó chờ lần chạm kế tiếp vào trang rồi phát tiếp — nhạc không bị tắt hẳn.
+  let armed = false;
+  const resumeOnInteraction = () => {
+    if (armed) return;
+    armed = true;
+    const go = e => {
+      if (e.target.closest?.('#musicBtn, #tcPlay')) return;   // nút nhạc tự xử lý
+      off();
+      if (want) engine.play().catch(() => resumeOnInteraction());
+    };
+    const evs = ['pointerdown', 'touchend', 'keydown'];
+    const off = () => { armed = false; evs.forEach(t => removeEventListener(t, go, true)); };
+    evs.forEach(t => addEventListener(t, go, { capture: true, passive: true }));
+  };
+
   const api = {
     get playing() { return want; },
     get source() { return external || 'builtin'; },
@@ -60,10 +76,15 @@ export function createMusic(cfg, bus) {
       want = true;
       try { await engine.play(); }
       catch (e) {
-        if (external) {
+        // Nguồn ngoài hỏng hẳn (video bị gỡ, cấm nhúng, file lỗi...) → nhạc piano tự tạo
+        if (external && engine.failed !== false) {
           console.warn(`[music] không phát được ${external}, chuyển sang nhạc piano tự tạo.`, e.message || e);
           external = null; engine = builtin(opts.preset);
           if (want) return api.play();
+        } else if (want) {
+          resumeOnInteraction();     // chỉ bị chặn tạm thời → giữ trạng thái đang phát
+          set(true);
+          return;
         }
         want = false;
       }
@@ -71,13 +92,15 @@ export function createMusic(cfg, bus) {
     },
     pause() { want = false; engine.pause(); set(false); },
     toggle() { return want ? api.pause() : api.play(); },
-    progress: () => engine.progress()
+    progress: () => engine.progress(),
+    get engine() { return engine; }   // để debug trong Console
   };
 
-  // Tạm dừng khi chuyển tab, phát lại khi quay về
+  // Tạm dừng khi khách rời trang (chuyển tab/app), phát tiếp khi quay lại
   document.addEventListener('visibilitychange', () => {
     if (!want) return;
-    if (document.hidden) engine.pause(); else engine.play().catch(() => {});
+    if (document.hidden) engine.pause();
+    else engine.play().catch(() => resumeOnInteraction());
   });
   return api;
 }

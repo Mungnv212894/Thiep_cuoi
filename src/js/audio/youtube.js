@@ -47,7 +47,7 @@ export function createYouTubePlayer(id) {
   host.append(mount);
   document.body.append(host);
 
-  let player, ready = false, failed = null, wantPlay = false, fadeTimer;
+  let player, ready = false, failed = null, wantPlay = false, fadeTimer, everPlayed = false;
   let waiters = [];
   const settle = err => { const w = waiters; waiters = []; w.forEach(([ok, ko]) => (err ? ko(err) : ok())); };
 
@@ -59,7 +59,14 @@ export function createYouTubePlayer(id) {
       events: {
         onReady: () => { ready = true; player.setVolume(0); resolve(); if (wantPlay) player.playVideo(); },
         onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) { fadeTo(VOLUME); settle(); }
+          if (e.data === YT.PlayerState.PLAYING) {
+            everPlayed = true;
+            if (wantPlay) fadeTo(VOLUME);
+            settle();
+          } else if (e.data === YT.PlayerState.ENDED && wantPlay) {
+            // Phòng khi tham số loop không có tác dụng (một số trình duyệt di động): tự quay về đầu bài
+            player.seekTo(0, true); player.playVideo();
+          }
         },
         // 2: mã sai · 5: lỗi HTML5 · 100: video bị gỡ · 101/150: chủ video cấm nhúng
         onError: e => { failed = new Error(`YouTube báo lỗi ${e.data}`); reject(failed); settle(failed); }
@@ -73,23 +80,43 @@ export function createYouTubePlayer(id) {
     let v = player.getVolume();
     fadeTimer = setInterval(() => {
       v += Math.sign(target - v) * 4;
-      if (Math.abs(target - v) <= 4) { v = target; clearInterval(fadeTimer); player.setVolume(v); done?.(); return; }
+      if (Math.abs(target - v) <= 4) { v = target; clearInterval(fadeTimer); fadeTimer = null; player.setVolume(v); done?.(); return; }
       player.setVolume(v);
     }, 60);
   }
+
+  // Tự canh: khách đang muốn nghe mà nhạc bị dừng ngoài ý muốn (trình duyệt tạm dừng,
+  // hết bài, âm lượng kẹt ở 0) → phát lại. Không can thiệp khi khách đã bấm tắt.
+  setInterval(() => {
+    if (!wantPlay || !ready || !everPlayed || document.hidden) return;
+    const st = player.getPlayerState();
+    if (st === 0) { player.seekTo(0, true); player.playVideo(); }
+    else if (st === 2 || st === 5 || st === -1) player.playVideo();
+    else if (st === 1 && !fadeTimer && player.getVolume() < VOLUME) fadeTo(VOLUME);
+  }, 3000);
 
   return {
     get playing() { return ready && player.getPlayerState?.() === 1; },
     play() {
       if (failed) return Promise.reject(failed);
       wantPlay = true;
-      // Gọi đồng bộ ngay trong thao tác chạm của khách nếu trình phát đã sẵn sàng
-      if (ready) player.playVideo();
+      if (ready) {
+        player.playVideo();   // gọi đồng bộ ngay trong thao tác chạm của khách
+        // Đang phát sẵn (vd quay lại tab khi nhạc chưa kịp tắt hẳn) → đưa âm lượng về như cũ
+        if (player.getPlayerState() === 1) fadeTo(VOLUME);
+      }
       return new Promise((resolve, reject) => {
         waiters.push([resolve, reject]);
         if (ready && player.getPlayerState() === 1) settle();
         setTimeout(() => {
-          if (waiters.length) { failed = failed || new Error('Trình duyệt không cho phát YouTube'); player?.stopVideo?.(); settle(failed); }
+          if (!waiters.length) return;
+          if (everPlayed) {
+            // Đã từng phát được → chỉ là trình duyệt tạm chặn (vd vừa quay lại từ nền), không bỏ YouTube
+            settle(new Error('Trình duyệt tạm chặn phát lại'));
+          } else {
+            failed = failed || new Error('Trình duyệt không cho phát YouTube');
+            player?.stopVideo?.(); settle(failed);
+          }
         }, START_TIMEOUT);
       });
     },
@@ -102,6 +129,9 @@ export function createYouTubePlayer(id) {
       const d = player.getDuration();
       return d ? player.getCurrentTime() / d : 0;
     },
-    ready: readyPromise
+    /** true nếu nguồn đã hỏng hẳn (nên chuyển sang nhạc dự phòng) */
+    get failed() { return !!failed; },
+    ready: readyPromise,
+    get player() { return player; }   // để debug trong Console
   };
 }
