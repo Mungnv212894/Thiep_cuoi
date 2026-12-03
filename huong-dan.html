@@ -100,11 +100,13 @@ python scripts/optimize_photos.py "D:/thu-muc-anh-goc"</pre>
 
     <section id="nhac">
       <h2>4. Nhạc nền</h2>
-      <p>Mặc định thiệp phát bản <b>Canon in D</b> (Pachelbel) cho piano, do code tự tạo nên không cần file. Muốn nghe hộp nhạc thì đặt <code>preset: "musicbox"</code>. Muốn dùng bài hát riêng:</p>
+      <p>Thiệp chọn nguồn nhạc theo thứ tự: <b>YouTube → file mp3 → nhạc tự tạo</b>. Nguồn nào lỗi thì tự chuyển về nhạc tự tạo.</p>
       <ol>
-        <li>Chép file mp3 vào <code>assets/music/</code>, ví dụ <code>song.mp3</code>.</li>
-        <li>Trong config: <code>music: { src: "assets/music/song.mp3", title: "Tên bài", artist: "Ca sĩ" }</code></li>
+        <li><b>Bài hát từ YouTube</b> (khuyên dùng): dán link video vào <code>music.youtube</code>, ví dụ <code>youtube: "https://www.youtube.com/watch?v=…"</code>, rồi sửa <code>title</code> và <code>artist</code>. Thiệp phát tiếng qua trình phát nhúng của YouTube, không cần tải file. Cần có mạng; nếu video cấm nhúng hoặc máy chặn phát, sau khoảng 6 giây thiệp tự chuyển về Canon in D.</li>
+        <li><b>File mp3</b>: chép vào <code>assets/music/</code> rồi đặt <code>src: "assets/music/song.mp3"</code>. Chỉ dùng file bạn có quyền sử dụng.</li>
+        <li><b>Nhạc tự tạo</b> (mặc định): bản <b>Canon in D</b> (Pachelbel) cho piano. Đặt <code>preset: "musicbox"</code> để đổi sang hộp nhạc.</li>
       </ol>
+      <p class="warn">Đừng tải nhạc từ YouTube về làm file mp3 — vi phạm điều khoản của YouTube, và repo công khai sẽ phát tán file đó.</p>
       <p class="tip">Trình duyệt chỉ cho phát nhạc sau khi khách chạm — vì thế nhạc bắt đầu đúng lúc khách bấm mở phong bì.</p>
     </section>
 
@@ -151,7 +153,7 @@ http://192.168.1.10:8080/?to=Anh Tuấn và gia đình</pre>
 │  │  ├─ main.js         Điểm vào: tạo ctx, chạy các section
 │  │  ├─ core/           config, dom, bus, format, lunar (âm lịch)
 │  │  ├─ effects/        reveal, smooth-scroll, parallax, particles, split-text, flourish, focus
-│  │  ├─ audio/          music (mp3) + piano/canon + music-box
+│  │  ├─ audio/          music (YouTube / mp3) + youtube + piano/canon + music-box
 │  │  ├─ components/     lightbox
 │  │  └─ sections/       mỗi phần thiệp 1 file + index.js (registry)
 │  └─ styles/

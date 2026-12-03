@@ -106,15 +106,18 @@ window.WEDDING = {
   },
 
   /* ---------- Nhạc nền ----------
-     Đặt file mp3 vào assets/music rồi ghi đường dẫn ở đây.
-     Để trống "" sẽ phát nhạc tự tạo (không cần file), chọn bằng preset:
-       "canon"    → Canon in D (Pachelbel) phối cho piano — mặc định
-       "musicbox" → giai điệu hộp nhạc */
+     Thứ tự ưu tiên: youtube → src → preset.
+       youtube: dán link video YouTube, thiệp phát tiếng từ YouTube (không cần tải file,
+                không đưa file nhạc lên GitHub). Nhớ sửa title/artist cho đúng bài.
+       src:     file mp3 trong assets/music (chỉ dùng file bạn có quyền sử dụng).
+       preset:  nhạc tự tạo khi hai mục trên để trống hoặc bị lỗi:
+                "canon" → Canon in D (Pachelbel) cho piano · "musicbox" → hộp nhạc */
   music: {
+    youtube: "https://www.youtube.com/watch?v=pBTp2RWxq-s",   // I Do - 911
     src: "",                    // ví dụ: "assets/music/song.mp3"
-    preset: "canon",
-    title: "Canon in D",
-    artist: "Johann Pachelbel · Piano"
+    preset: "canon",            // dự phòng khi YouTube không phát được
+    title: "I Do",
+    artist: "911"
   },
 
   /* ---------- Hộp quà mừng ----------

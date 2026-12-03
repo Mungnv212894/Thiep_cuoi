@@ -263,15 +263,28 @@ focus: {
 
 ## 7. Nhạc nền
 
-- **Mặc định:** thiệp phát bản **Canon in D (Pachelbel)** phối cho piano. Code tự tạo cả bản nhạc lẫn tiếng đàn, không cần file. Bản nhạc dài khoảng 1 phút 30 giây và phát lặp lại.
-- **Đổi sang hộp nhạc:** đặt `preset: "musicbox"` trong `music`.
-- **Dùng bài hát riêng:** chép file mp3 vào `assets/music/` rồi sửa config:
+Thiệp chọn nguồn nhạc theo thứ tự ưu tiên: **YouTube → file mp3 → nhạc tự tạo**. Nguồn nào lỗi thì tự chuyển về nhạc tự tạo.
+
+**1. Phát từ YouTube (khuyên dùng cho bài hát có bản quyền).** Dán link video vào config. Thiệp phát tiếng qua trình phát nhúng chính thức của YouTube, khung video được ẩn đi. Không cần tải file, repo cũng không chứa file nhạc nào.
 
 ```js
-music: { src: "assets/music/song.mp3", title: "Tên bài hát", artist: "Ca sĩ" }
+music: {
+  youtube: "https://www.youtube.com/watch?v=xxxxxxxxxxx",   // nhận cả youtu.be/…, shorts/…
+  title: "I Do",
+  artist: "Tên ca sĩ"
+}
 ```
 
-Trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Vì vậy nhạc bắt đầu đúng lúc khách mở phong bì. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc. Nếu file mp3 bị lỗi, thiệp tự chuyển về nhạc piano tự tạo. Chỉ dùng file nhạc mà bạn có quyền sử dụng.
+- Cần có mạng. Có thể có quảng cáo chen vào, tuỳ video.
+- Nếu chủ video cấm nhúng, video bị gỡ, hoặc trình duyệt không cho phát (một số iPhone chặn phát YouTube ẩn), sau khoảng 6 giây thiệp tự chuyển sang bản Canon in D.
+- Nên chọn video chính thức của ca sĩ hoặc hãng đĩa. Thử bằng cách mở thiệp, bấm mở phong bì, rồi mở F12 → Console: nếu thấy dòng `không phát được YouTube` thì video đó không nhúng được, hãy đổi video khác.
+- **Đừng tải nhạc từ YouTube về** để dùng làm file mp3: việc này vi phạm điều khoản của YouTube.
+
+**2. File mp3.** Chép file vào `assets/music/` rồi đặt `src: "assets/music/song.mp3"`. Chỉ dùng file bạn có quyền sử dụng, vì repo công khai trên GitHub sẽ phát tán file đó.
+
+**3. Nhạc tự tạo (mặc định).** Khi để trống `youtube` và `src`, thiệp phát bản **Canon in D (Pachelbel)** phối cho piano. Code tự tạo cả bản nhạc lẫn tiếng đàn, dài khoảng 1 phút 30 giây và phát lặp lại. Đặt `preset: "musicbox"` để đổi sang hộp nhạc.
+
+Trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Vì vậy nhạc bắt đầu đúng lúc khách mở phong bì. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc.
 
 ---
 
@@ -337,7 +350,8 @@ thiep-cuoi/
 │  │  │  ├─ split-text.js     Tách chữ để hiện dần từng ký tự
 │  │  │  └─ flourish.js       Tim bay, lấp lánh, thanh tiến trình
 │  │  ├─ audio/
-│  │  │  ├─ music.js          Trình phát nhạc (mp3 hoặc nhạc tự tạo theo preset)
+│  │  │  ├─ music.js          Trình phát nhạc: YouTube → mp3 → nhạc tự tạo
+│  │  │  ├─ youtube.js        Phát tiếng từ video YouTube (trình phát nhúng ẩn)
 │  │  │  ├─ piano.js          Bộ giả lập tiếng piano (Web Audio)
 │  │  │  ├─ canon.js          Bản phối Canon in D cho piano
 │  │  │  └─ music-box.js      Giai điệu hộp nhạc tạo bằng Web Audio
