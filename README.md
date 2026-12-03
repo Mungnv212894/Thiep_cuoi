@@ -1,6 +1,20 @@
 # 💌 Thiệp cưới online — Mừng & Thu
 
-Thiệp cưới một trang, chạy trên máy tính của bạn. Thiệp theo phong cách vintage xanh olive kết hợp đỏ Song Hỷ, với nhiều hiệu ứng chuyển động chậm (slow-motion). Có kèm trang tạo link mời và trang hướng dẫn ngay trong web.
+## 🔗 Link
+
+| | Địa chỉ |
+|---|---|
+| 💌 **Thiệp cưới** (gửi cho khách) | **https://mungnv212894.github.io/Thiep_cuoi/** |
+| ✉️ **Tạo link mời có tên khách** | https://mungnv212894.github.io/Thiep_cuoi/tao-link.html |
+| 📖 Hướng dẫn sử dụng | https://mungnv212894.github.io/Thiep_cuoi/huong-dan.html |
+| 💻 Mã nguồn (GitHub) | https://github.com/Mungnv212894/Thiep_cuoi |
+| 🎵 Nhạc nền: I Do (911) | https://www.youtube.com/watch?v=pBTp2RWxq-s |
+
+Link riêng cho từng khách có dạng `https://mungnv212894.github.io/Thiep_cuoi/?to=Tên khách`. Cách tạo nhanh nhất là dùng trang **Tạo link mời** ở bảng trên.
+
+---
+
+Thiệp cưới một trang, chạy trên GitHub Pages hoặc trên máy tính của bạn. Thiệp theo phong cách vintage xanh olive kết hợp đỏ Song Hỷ, với nhiều hiệu ứng chuyển động chậm (slow-motion). Có kèm trang tạo link mời và trang hướng dẫn ngay trong web.
 
 - **Không cần cài thư viện.** Chỉ cần Python 3.8 trở lên.
 - **Không có bước build.** Code chạy thẳng trên trình duyệt.
