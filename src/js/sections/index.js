@@ -18,7 +18,8 @@ import party from './party.js';
 import calendar from './calendar.js';
 import map from './map.js';
 import timeline from './timeline.js';
+import guestbook from './guestbook.js';
 import gift from './gift.js';
 import footer from './footer.js';
 
-export default [hero, invite, vinyl, cinema, book, gallery, party, calendar, map, timeline, gift, footer, intro];
+export default [hero, invite, vinyl, cinema, book, gallery, party, calendar, map, timeline, guestbook, gift, footer, intro];

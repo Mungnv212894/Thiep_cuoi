@@ -13,4 +13,5 @@ export function createBus() {
   - 'site:opened'     thiệp đã hiện (sau animation phong bì)
   - 'music:change'    { playing: boolean }
   - 'lightbox:open' / 'lightbox:close'
+  - 'celebrate'       { el } khách gửi xác nhận / lời chúc thành công → pháo giấy
 */

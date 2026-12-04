@@ -107,6 +107,12 @@ export function createMusic(cfg, bus) {
   };
   startEvents.forEach(t => addEventListener(t, startOnTouch, { capture: true, passive: true }));
 
+  // Thử tự phát ngay khi mở trang. Nhiều trình duyệt chặn phát có tiếng khi khách chưa chạm,
+  // khi đó nhạc sẽ phát ở lần chạm đầu tiên (startOnTouch ở trên).
+  if (opts.autoplay !== false && engine.tryAutoplay) {
+    engine.tryAutoplay().then(ok => { if (ok && !userOff && !want) { want = true; set(true); } });
+  }
+
   // Tạm dừng khi khách rời trang (chuyển tab/app), phát tiếp khi quay lại
   document.addEventListener('visibilitychange', () => {
     if (!want) return;

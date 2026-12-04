@@ -129,6 +129,25 @@ export function createYouTubePlayer(id) {
       const d = player.getDuration();
       return d ? player.getCurrentTime() / d : 0;
     },
+    /**
+     * Thử tự phát khi vừa mở trang (chưa có thao tác của khách).
+     * Trình duyệt cho phép → phát và trả true. Bị chặn → im lặng trả false (không coi là lỗi),
+     * nhạc sẽ phát ở lần chạm đầu tiên.
+     */
+    tryAutoplay() {
+      return readyPromise.then(() => new Promise(resolve => {
+        if (failed || !ready || wantPlay) return resolve(false);
+        player.playVideo();
+        const t0 = Date.now();
+        const iv = setInterval(() => {
+          if (player.getPlayerState() === 1) {
+            clearInterval(iv); wantPlay = true; everPlayed = true; fadeTo(VOLUME); resolve(true);
+          } else if (Date.now() - t0 > 3500) {
+            clearInterval(iv); if (!wantPlay) player.pauseVideo(); resolve(false);
+          }
+        }, 200);
+      })).catch(() => false);
+    },
     /** true nếu nguồn đã hỏng hẳn (nên chuyển sang nhạc dự phòng) */
     get failed() { return !!failed; },
     ready: readyPromise,

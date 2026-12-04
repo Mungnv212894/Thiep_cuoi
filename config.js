@@ -9,10 +9,11 @@ window.WEDDING = {
   /* ---------- Cô dâu & chú rể ---------- */
   groom: { name: "Mừng", fullName: "Nguyễn Văn Mừng", role: "Trưởng nam" },
   bride: { name: "Thu",  fullName: "Nguyễn Thị Thu",  role: "Quý nữ" },
-  monogram: "M & T",           // chữ trên con dấu sáp ở phong bì
+  monogram: "T & M",           // chữ trên con dấu sáp ở phong bì
 
-  /* Thứ tự hiển thị tên: "groom-first" (Mừng & Thu) hoặc "bride-first" */
-  nameOrder: "groom-first",
+  /* Thứ tự hiển thị tên: "bride-first" (Thu & Mừng, thiệp nhà gái) hoặc "groom-first".
+     Thứ tự này cũng quyết định gia đình bên nào đứng trước ở phần báo hỷ. */
+  nameOrder: "bride-first",
 
   /* ---------- Gia đình hai bên ---------- */
   families: {
@@ -35,7 +36,7 @@ window.WEDDING = {
      lunar: để trống "" thì thiệp tự tính ngày âm lịch */
   ceremony: {
     title: "Hôn lễ được cử hành tại",
-    place: "Tư gia",
+    place: "Tư gia nhà gái",
     datetime: "2026-12-27T13:00:00+07:00",
     lunar: ""
   },
@@ -44,12 +45,12 @@ window.WEDDING = {
   party: {
     datetime: "2026-12-27T09:00:00+07:00",
     lunar: "",
-    placeName: "Tư gia",
-    address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Thành phố Hà Nội",
+    placeName: "Tư gia nhà gái",
+    address: "Số 3 Đường Đầm, Xóm Trại Thượng, Xã Dân Hòa, Hà Nội",
     // Link chỉ đường (mở Google Maps). Để trống "" sẽ tự tạo từ địa chỉ.
-    mapLink: "https://goo.gl/maps/emosGWz3ALEicrs38",
+    mapLink: "https://goo.gl/maps/63Kegr2tXWkMHaD97",
     // Từ khoá hoặc toạ độ "vĩ độ,kinh độ" để nhúng bản đồ. Để trống sẽ dùng địa chỉ.
-    mapQuery: "20.806682,105.752545",   // toạ độ ghim trên bản đồ
+    mapQuery: "20.802778,105.742075",   // toạ độ ghim trên bản đồ (tư gia nhà gái)
     durationHours: 6        // dùng cho nút "Thêm vào lịch"
   },
 
@@ -71,8 +72,8 @@ window.WEDDING = {
      Ảnh lớn đặt trong assets/photos, ảnh nhỏ (cùng tên) trong assets/thumbs.
      Chỉ cần ghi tên file. */
   photos: {
-    heroDesktop: "01.jpg",       // ảnh bìa trên máy tính (nên ảnh ngang)
-    heroMobile:  "06.jpg",       // ảnh bìa trên điện thoại (nên ảnh dọc)
+    heroDesktop: "05.jpg",       // ảnh bìa trên máy tính
+    heroMobile:  "05.jpg",       // ảnh bìa trên điện thoại (nên ảnh dọc)
     invitation:  "20.jpg",       // ảnh trong khung vòm ở phần báo hỷ
     polaroid:    "11.jpg",       // ảnh polaroid cạnh đĩa nhạc
     countdown:   "10.jpg",       // nền phần đếm ngược
@@ -113,16 +114,28 @@ window.WEDDING = {
        preset:  nhạc tự tạo khi hai mục trên để trống hoặc bị lỗi:
                 "canon" → Canon in D (Pachelbel) cho piano · "musicbox" → hộp nhạc */
   music: {
-    youtube: "https://www.youtube.com/watch?v=pBTp2RWxq-s",   // I Do - 911
+    youtube: "https://www.youtube.com/watch?v=06-XXOTP3Gc",   // Beautiful In White - Shane Filan (Official Video)
     src: "",                    // ví dụ: "assets/music/song.mp3"
     preset: "canon",            // dự phòng khi YouTube không phát được
-    title: "I Do",
-    artist: "911"
+    autoplay: true,             // thử tự phát khi mở trang (trình duyệt chặn thì phát ở lần chạm đầu)
+    title: "Beautiful In White",
+    artist: "Shane Filan"
   },
 
   /* ---------- Hộp quà mừng ----------
      Đang TẮT (không hiển thị số tài khoản). Muốn bật lại: xem huong-dan.html mục 5. */
   gift: { enabled: false, accounts: [] },
+
+  /* ---------- Xác nhận tham dự & lời chúc ----------
+     Lưu vào Google Sheet của bạn qua Google Apps Script (miễn phí, không cần máy chủ).
+     Cài đặt: làm theo phần đầu file google-apps-script/Code.gs (khoảng 5 phút),
+     rồi dán "URL ứng dụng web" (https://script.google.com/macros/s/…/exec) vào endpoint.
+     Để trống endpoint → phần này tự ẩn khỏi thiệp. */
+  guestbook: {
+    endpoint: "",
+    rsvp: true,                 // form "Xác nhận tham dự"
+    wishes: true                // form gửi lời chúc + bức tường lời chúc
+  },
 
   /* ---------- Lời cuối ---------- */
   thanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",

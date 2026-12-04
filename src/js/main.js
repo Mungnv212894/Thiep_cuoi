@@ -12,6 +12,7 @@ import { initParallax } from './effects/parallax.js';
 import { smoothScroll } from './effects/smooth-scroll.js';
 import { initFlourish } from './effects/flourish.js';
 import { initFocus } from './effects/focus.js';
+import { initGlow } from './effects/glow.js';
 import sections from './sections/index.js';
 
 async function boot() {
@@ -33,6 +34,7 @@ async function boot() {
   initParallax(cfg.flags);
   smoothScroll.init(cfg.flags);
   initFlourish(cfg);
+  initGlow(ctx);
 
   window.__wedding = ctx; // tiện debug trong console
 }

@@ -28,6 +28,7 @@
     <a href="#sua">2. Sửa thông tin</a>
     <a href="#anh">3. Thay ảnh</a>
     <a href="#nhac">4. Nhạc nền</a>
+    <a href="#loichuc">4b. Xác nhận & lời chúc</a>
     <a href="#qua">5. Hộp quà / QR</a>
     <a href="#gui">6. Gửi thiệp cho khách</a>
     <a href="#mang">7. Đưa lên Internet</a>
@@ -107,7 +108,19 @@ python scripts/optimize_photos.py "D:/thu-muc-anh-goc"</pre>
         <li><b>Nhạc tự tạo</b> (mặc định): bản <b>Canon in D</b> (Pachelbel) cho piano. Đặt <code>preset: "musicbox"</code> để đổi sang hộp nhạc.</li>
       </ol>
       <p class="warn">Đừng tải nhạc từ YouTube về làm file mp3 — vi phạm điều khoản của YouTube, và repo công khai sẽ phát tán file đó.</p>
-      <p class="tip">Trình duyệt chỉ cho phát nhạc sau khi khách chạm — vì thế nhạc bắt đầu ngay khi khách chạm vào bất kỳ đâu trên thiệp (thường là lúc mở phong bì). Hết bài tự phát lại từ đầu. Khách bấm nút đĩa nhạc để tắt thì chạm vào trang không tự bật lại.</p>
+      <p class="tip">Với <code>autoplay: true</code> thiệp thử tự phát nhạc ngay khi mở trang. Nhiều trình duyệt (nhất là điện thoại, Zalo, Messenger) chặn việc này khi khách chưa chạm — khi đó nhạc bắt đầu ngay khi khách chạm vào bất kỳ đâu trên thiệp (thường là lúc mở phong bì). Hết bài tự phát lại từ đầu. Khách bấm nút đĩa nhạc để tắt thì chạm vào trang không tự bật lại.</p>
+    </section>
+
+    <section id="loichuc">
+      <h2>4b. Xác nhận tham dự & lời chúc</h2>
+      <p>Khách bấm <b>Có / Không</b> tham dự, chọn số người, và gửi lời chúc. Lời chúc hiện ngay trên thiệp thành <b>bức tường lời chúc</b> cho mọi khách cùng xem. Dữ liệu lưu vào <b>Google Sheet của bạn</b> (miễn phí, không cần máy chủ). Chưa cài thì phần này tự ẩn.</p>
+      <ol>
+        <li>Mở <b>sheets.new</b> tạo Google Sheet mới.</li>
+        <li>Menu <b>Tiện ích mở rộng → Apps Script</b>, xoá code mẫu, dán toàn bộ file <code>google-apps-script/Code.gs</code>, bấm Lưu.</li>
+        <li><b>Triển khai → Tùy chọn triển khai mới</b> → Loại: <b>Ứng dụng web</b>, Thực thi dưới dạng: <b>Tôi</b>, Người có quyền truy cập: <b>Bất kỳ ai</b> → Triển khai → cấp quyền (Nâng cao → Đi tới… → Cho phép).</li>
+        <li>Sao chép <b>URL ứng dụng web</b> (<code>https://script.google.com/macros/s/…/exec</code>) dán vào <code>guestbook.endpoint</code> trong <code>config.js</code>, rồi đẩy lên GitHub.</li>
+      </ol>
+      <p class="tip">Xem kết quả ở trang tính <b>"Tham dự"</b> và <b>"Lời chúc"</b>. Muốn ẩn một lời chúc khỏi thiệp: gõ <code>x</code> vào cột <b>Ẩn</b>. Sửa Code.gs xong phải Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới.</p>
     </section>
 
     <section id="qua">
@@ -142,7 +155,7 @@ http://192.168.1.10:8080/?to=Anh Tuấn và gia đình</pre>
 
     <section id="mo-rong">
       <h2>8. Mở rộng (dành cho lập trình viên)</h2>
-      <p>Chỉ có frontend, không có cơ sở dữ liệu hay API. Không có bước build — ES modules chạy thẳng trên trình duyệt. Cấu trúc:</p>
+      <p>Chỉ có frontend, không có máy chủ riêng (xác nhận & lời chúc đi qua Google Apps Script của bạn). Không có bước build — ES modules chạy thẳng trên trình duyệt. Cấu trúc:</p>
       <pre>thiep-cuoi/
 ├─ index.html            Markup thiệp
 ├─ config.js             Toàn bộ nội dung (người dùng chỉ sửa file này)

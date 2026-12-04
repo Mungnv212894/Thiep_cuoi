@@ -276,6 +276,52 @@
     </div>
   </section>
 
+  <!-- XÁC NHẬN THAM DỰ + LỜI CHÚC (lưu vào Google Sheet, tự ẩn khi chưa cấu hình) -->
+  <section id="guestbook" class="sec paper" hidden>
+    <svg class="sprig sprig-l draw" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="sprig sprig-r draw" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" data-reveal>Hẹn gặp bạn</p>
+        <h2 class="title" data-reveal style="--d:.15s">Xác Nhận &amp; Lời Chúc</h2>
+        <p class="sub" data-reveal style="--d:.3s">Cho chúng mình biết bạn có đến được không, và gửi đôi lời chúc nhé</p>
+      </div>
+
+      <div class="gb-grid">
+        <form class="card gb-card" id="rsvpForm" data-reveal="left" novalidate>
+          <h3 class="gb-title"><svg><use href="#ic-rings"/></svg>Xác nhận tham dự</h3>
+          <label class="field"><span>Tên của bạn</span><input name="name" maxlength="80" autocomplete="name" required placeholder="Ví dụ: Lan & gia đình"></label>
+          <div class="choice" role="radiogroup" aria-label="Bạn có tham dự không">
+            <label><input type="radio" name="attend" value="yes" checked><span><b>Có, mình sẽ đến</b><small>Chắc chắn rồi!</small></span></label>
+            <label><input type="radio" name="attend" value="no"><span><b>Tiếc quá, không đến được</b><small>Gửi lời chúc nhé</small></span></label>
+          </div>
+          <label class="field guests"><span>Số người đi cùng (cả bạn)</span>
+            <span class="stepper"><button type="button" data-step="-1" aria-label="Bớt">−</button><input name="guests" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="Thêm">+</button></span>
+          </label>
+          <label class="field"><span>Ghi chú (không bắt buộc)</span><input name="note" maxlength="200" placeholder="Ví dụ: đi cùng em bé"></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn full" type="submit">Gửi xác nhận</button>
+          <div class="gb-done" aria-live="polite"></div>
+        </form>
+
+        <form class="card gb-card" id="wishForm" data-reveal="right" novalidate>
+          <h3 class="gb-title"><svg><use href="#ic-heart"/></svg>Gửi lời chúc</h3>
+          <label class="field"><span>Tên của bạn</span><input name="name" maxlength="80" autocomplete="name" required placeholder="Tên hiển thị cùng lời chúc"></label>
+          <label class="field"><span>Lời chúc</span><textarea name="message" maxlength="500" rows="5" required placeholder="Chúc hai bạn trăm năm hạnh phúc..."></textarea><em class="count">0/500</em></label>
+          <div class="quick" aria-label="Gợi ý lời chúc"></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn full" type="submit">Gửi lời chúc</button>
+        </form>
+      </div>
+
+      <div class="wall-head" data-reveal>
+        <span class="wall-line"></span><p><b id="wishCount">0</b> lời chúc gửi đến <span data-k="first"></span> &amp; <span data-k="second"></span></p><span class="wall-line"></span>
+      </div>
+      <div class="wall" id="wishWall" aria-live="polite"></div>
+      <div class="center"><button class="btn small ghost" id="wishMore" hidden>Xem thêm lời chúc</button></div>
+    </div>
+  </section>
+
   <!-- HỘP QUÀ -->
   <section id="gift" class="sec forest">
     <div class="wrap center">

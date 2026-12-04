@@ -1,4 +1,4 @@
-# 💌 Thiệp cưới online — Mừng & Thu
+# 💌 Thiệp cưới online — Thu & Mừng
 
 ## 🔗 Link
 
@@ -8,7 +8,8 @@
 | ✉️ **Tạo link mời có tên khách** | https://mungnv212894.github.io/Thiep_cuoi/tao-link.html |
 | 📖 Hướng dẫn sử dụng | https://mungnv212894.github.io/Thiep_cuoi/huong-dan.html |
 | 💻 Mã nguồn (GitHub) | https://github.com/Mungnv212894/Thiep_cuoi |
-| 🎵 Nhạc nền: I Do (911) | https://www.youtube.com/watch?v=pBTp2RWxq-s |
+| 🎵 Nhạc nền: Beautiful In White (Shane Filan) | https://www.youtube.com/watch?v=06-XXOTP3Gc |
+| 📍 Địa điểm: tư gia nhà gái | https://goo.gl/maps/63Kegr2tXWkMHaD97 |
 
 Link riêng cho từng khách có dạng `https://mungnv212894.github.io/Thiep_cuoi/?to=Tên khách`. Cách tạo nhanh nhất là dùng trang **Tạo link mời** ở bảng trên.
 
@@ -18,7 +19,7 @@ Thiệp cưới một trang, chạy trên GitHub Pages hoặc trên máy tính c
 
 - **Không cần cài thư viện.** Chỉ cần Python 3.8 trở lên.
 - **Không có bước build.** Code chạy thẳng trên trình duyệt.
-- **Chỉ có frontend, không có cơ sở dữ liệu.** Thiệp không lưu dữ liệu nào của khách, nên có thể đưa lên bất kỳ hosting tĩnh nào.
+- **Chỉ có frontend, không có máy chủ riêng.** Thiệp chạy trên mọi hosting tĩnh (GitHub Pages). Xác nhận tham dự và lời chúc của khách được lưu vào **Google Sheet của bạn** (xem [mục 8b](#8b-xác-nhận-tham-dự--lời-chúc-google-sheet)); chưa cài thì phần đó tự ẩn.
 - **Sửa nội dung trong một file duy nhất** là [`config.js`](config.js).
 
 ---
@@ -33,6 +34,7 @@ Thiệp cưới một trang, chạy trên GitHub Pages hoặc trên máy tính c
 6. [Ảnh](#6-ảnh)
 7. [Nhạc nền](#7-nhạc-nền)
 8. [Hiệu ứng](#8-hiệu-ứng)
+   - [8b. Xác nhận tham dự & lời chúc (Google Sheet)](#8b-xác-nhận-tham-dự--lời-chúc-google-sheet)
 9. [Cấu trúc dự án](#9-cấu-trúc-dự-án)
 10. [Phát triển & mở rộng](#10-phát-triển--mở-rộng)
 11. [Đưa thiệp lên Internet & sự cố thường gặp](#11-đưa-thiệp-lên-internet--sự-cố-thường-gặp)
@@ -56,7 +58,8 @@ Các phần của thiệp, theo thứ tự từ trên xuống:
 | 9 | **Tiệc cưới** | Giờ tiệc và đồng hồ đếm ngược, ảnh nền trôi chậm hơn nội dung khi cuộn. |
 | 10 | **Lịch & bản đồ** | Lịch tháng có trái tim đánh dấu ngày cưới, nút thêm vào Google Calendar hoặc tải file .ics, bản đồ ghim vị trí, nút Chỉ đường. |
 | 11 | **Lịch trình** | Các mốc trong ngày cưới, kèm một đường kẻ vàng chạy theo vị trí cuộn. |
-| 12 | **Hộp quà mừng** | *Đang tắt* (không hiện số tài khoản). |
+| 12 | **Xác nhận & lời chúc** | Khách bấm "Có / Không" tham dự, chọn số người; gửi lời chúc. Lời chúc hiện thành **bức tường lời chúc** cho mọi khách cùng xem, kèm pháo giấy vàng khi gửi. Dữ liệu lưu vào Google Sheet của bạn. *Tự ẩn khi chưa cài.* |
+| 12b | **Hộp quà mừng** | *Đang tắt* (không hiện số tài khoản). |
 | 13 | **Lời cảm ơn** | Ảnh nền cùng chữ "Thank you". |
 
 Hiệu ứng chạy trên toàn trang: cánh hoa rơi, cuộn chuột có quán tính, tim bay khi chạm vào chỗ trống, vệt lấp lánh theo chuột, thanh vàng báo vị trí cuộn, ánh vàng lướt qua các tiêu đề.
@@ -284,8 +287,9 @@ Thiệp chọn nguồn nhạc theo thứ tự ưu tiên: **YouTube → file mp3 
 ```js
 music: {
   youtube: "https://www.youtube.com/watch?v=xxxxxxxxxxx",   // nhận cả youtu.be/…, shorts/…
-  title: "I Do",
-  artist: "Tên ca sĩ"
+  autoplay: true,         // thử tự phát khi vừa mở trang
+  title: "Beautiful In White",
+  artist: "Shane Filan"
 }
 ```
 
@@ -298,7 +302,7 @@ music: {
 
 **3. Nhạc tự tạo (mặc định).** Khi để trống `youtube` và `src`, thiệp phát bản **Canon in D (Pachelbel)** phối cho piano. Code tự tạo cả bản nhạc lẫn tiếng đàn, dài khoảng 1 phút 30 giây và phát lặp lại. Đặt `preset: "musicbox"` để đổi sang hộp nhạc.
 
-Trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Vì vậy nhạc bắt đầu ngay khi khách **chạm vào bất kỳ đâu** trên thiệp, thường là lúc mở phong bì. Bài hát **tự phát lại từ đầu** khi hết, nên khách ở lại bao lâu cũng có nhạc. Khách rời trang (chuyển tab, sang Zalo, khoá màn hình) thì nhạc tạm dừng, quay lại thì phát tiếp; nếu điện thoại chặn tự phát lại, nhạc sẽ tiếp tục ở lần chạm kế tiếp. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc; khách đã bấm tắt thì chạm vào trang không tự bật lại.
+Với `autoplay: true`, thiệp **thử tự phát nhạc ngay khi mở trang**. Phần lớn trình duyệt (nhất là trên điện thoại, Zalo, Messenger) chặn phát nhạc có tiếng khi khách chưa chạm vào trang; khi đó nhạc bắt đầu ngay khi khách **chạm vào bất kỳ đâu** trên thiệp, thường là lúc mở phong bì. Bài hát **tự phát lại từ đầu** khi hết, nên khách ở lại bao lâu cũng có nhạc. Khách rời trang (chuyển tab, sang Zalo, khoá màn hình) thì nhạc tạm dừng, quay lại thì phát tiếp; nếu điện thoại chặn tự phát lại, nhạc sẽ tiếp tục ở lần chạm kế tiếp. Nút đĩa nhạc ở góc phải dưới dùng để bật hoặc tắt nhạc; khách đã bấm tắt thì chạm vào trang không tự bật lại.
 
 ---
 
@@ -315,6 +319,14 @@ effects: {
 }
 ```
 
+Các hiệu ứng ánh sáng luôn bật (file `src/js/effects/glow.js`):
+
+- Mở phong bì: luồng sáng vàng toả ra và pháo giấy vàng, tim đỏ rơi chậm như quay chậm.
+- Đốm sáng bokeh trôi lơ lửng ở các phần nền tối (đĩa nhạc, tiệc cưới, lịch trình, lời cảm ơn).
+- Vệt sáng "light leak" lướt chậm qua ảnh bìa.
+- Ảnh khung vòm ở phần báo hỷ được vén rèm sáng khi cuộn tới, kèm một vệt sáng chạy qua.
+- Gạch vàng mảnh vẽ dần dưới mỗi tiêu đề.
+
 Nếu điện thoại hoặc máy tính đang bật chế độ **giảm chuyển động** (Reduce motion), thiệp tự giảm hiệu ứng.
 
 Chỉnh tốc độ (dành cho người sửa code):
@@ -328,6 +340,43 @@ Chỉnh tốc độ (dành cho người sửa code):
 | Thời gian mỗi ảnh khi trình chiếu chậm | `SLIDE_MS` trong `src/js/components/lightbox.js` |
 | Độ "trôi" khi cuộn chuột | `EASE` trong `src/js/effects/smooth-scroll.js` |
 | Bảng màu, font | `src/styles/tokens.css` |
+
+---
+
+## 8b. Xác nhận tham dự & lời chúc (Google Sheet)
+
+Thiệp chạy trên GitHub Pages nên không có máy chủ. Để khách gửi được xác nhận và lời chúc, thiệp gửi dữ liệu tới một **Google Apps Script** gắn với **Google Sheet của bạn**. Miễn phí, chỉ bạn xem được bảng tính, và **lời chúc hiện ngay trên thiệp** cho mọi khách cùng đọc.
+
+**Cài đặt (khoảng 5 phút, làm một lần):**
+
+1. Mở **https://sheets.new** để tạo Google Sheet mới, đặt tên ví dụ *Thiệp cưới Thu & Mừng*.
+2. Menu **Tiện ích mở rộng → Apps Script**.
+3. Xoá code mẫu, dán toàn bộ nội dung file [`google-apps-script/Code.gs`](google-apps-script/Code.gs), bấm **Lưu**.
+4. Bấm **Triển khai → Tùy chọn triển khai mới**:
+   - Loại (biểu tượng bánh răng): **Ứng dụng web**
+   - Thực thi dưới dạng: **Tôi**
+   - Người có quyền truy cập: **Bất kỳ ai**
+5. Bấm **Triển khai**, cấp quyền cho tài khoản Google của bạn (nếu hiện "Google chưa xác minh ứng dụng này": **Nâng cao → Đi tới … → Cho phép**; đây là script của chính bạn).
+6. Sao chép **URL ứng dụng web** (dạng `https://script.google.com/macros/s/…/exec`) rồi dán vào `config.js`:
+
+```js
+guestbook: {
+  endpoint: "https://script.google.com/macros/s/……/exec",
+  rsvp: true,      // form xác nhận tham dự
+  wishes: true     // form gửi lời chúc + bức tường lời chúc
+}
+```
+
+7. Commit và push `config.js` lên GitHub. Mở thiệp, gửi thử một lời chúc, rồi xem trong Google Sheet.
+
+**Xem và quản lý:**
+
+- Trang tính **"Tham dự"**: thời gian, tên, có/không, số người, ghi chú. Một khách gửi lại nhiều lần thì lấy dòng mới nhất.
+- Trang tính **"Lời chúc"**: muốn ẩn một lời chúc khỏi thiệp, gõ `x` vào cột **Ẩn** của dòng đó.
+- Sửa `Code.gs` xong phải vào **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới** thì mới có hiệu lực (URL giữ nguyên).
+- Để trống `endpoint` thì cả phần này biến mất khỏi thiệp.
+
+Link mời có `?to=Tên` thì ô "Tên của bạn" được điền sẵn. Thiệp nhớ xác nhận khách đã gửi trên máy của họ, nên lần sau mở lại sẽ thấy thẻ "Cảm ơn bạn" kèm nút **Sửa lại**.
 
 ---
 
@@ -362,6 +411,7 @@ thiep-cuoi/
 │  │  │  ├─ parallax.js       Ảnh nền trôi chậm ([data-parallax])
 │  │  │  ├─ particles.js      Cánh hoa rơi, bụi vàng
 │  │  │  ├─ split-text.js     Tách chữ để hiện dần từng ký tự
+│  │  │  ├─ glow.js           Pháo giấy vàng, luồng sáng, đốm sáng bokeh
 │  │  │  └─ flourish.js       Tim bay, lấp lánh, thanh tiến trình
 │  │  ├─ audio/
 │  │  │  ├─ music.js          Trình phát nhạc: YouTube → mp3 → nhạc tự tạo
@@ -375,6 +425,7 @@ thiep-cuoi/
 │  │     ├─ index.js          ★ Danh sách các section (registry)
 │  │     ├─ intro.js  hero.js  invite.js  vinyl.js  cinema.js  book.js
 │  │     ├─ gallery.js  party.js  calendar.js  map.js  timeline.js
+│  │     ├─ guestbook.js      Xác nhận tham dự + lời chúc (Google Sheet)
 │  │     └─ gift.js  footer.js
 │  └─ styles/
 │     ├─ main.css             Nhập (@import) tất cả các file CSS
@@ -383,6 +434,9 @@ thiep-cuoi/
 │     ├─ components/          ui (lightbox, toast, nút nhạc) · effects
 │     ├─ sections/            CSS riêng cho từng section
 │     └─ pages/               links.css · docs.css
+│
+├─ google-apps-script/
+│  └─ Code.gs                 Dán vào Apps Script của Google Sheet để nhận xác nhận & lời chúc
 │
 ├─ server/
 │  └─ server.py               Server tĩnh, chỉ phục vụ file (thư viện chuẩn)
@@ -397,7 +451,7 @@ thiep-cuoi/
 
 ### Kiến trúc
 
-- **Chỉ có frontend.** Không có cơ sở dữ liệu hay API; mọi nội dung đọc từ `config.js`.
+- **Chỉ có frontend.** Không có máy chủ riêng; mọi nội dung đọc từ `config.js`. Xác nhận tham dự và lời chúc (tuỳ chọn) đi qua Google Apps Script của bạn (`src/js/sections/guestbook.js`, `google-apps-script/Code.gs`).
 - **Không có bước build.** Code dùng ES modules nên phải mở qua server, không mở bằng `file://`.
 - `main.js` tạo một đối tượng **`ctx`** rồi truyền cho mọi section:
 
