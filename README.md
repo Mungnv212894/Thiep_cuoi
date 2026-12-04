@@ -191,7 +191,7 @@ party:    { datetime: "2026-12-27T09:00:00+07:00", lunar: "",
 - Đồng hồ đếm ngược, lịch tháng và nút "Thêm vào lịch" đều lấy giờ từ `party.datetime`.
 - **`mapLink`** để trống thì nút Chỉ đường tự tìm theo địa chỉ. **`mapQuery`** nhận từ khoá (ví dụ "Nhà hàng ABC, Hà Nội") hoặc toạ độ `vĩ độ,kinh độ`. Toạ độ chính xác hơn.
   - Lấy toạ độ: mở link Google Maps, nhìn dãy số dạng `20.806682, 105.752545` ở ô tìm kiếm hoặc trên thanh địa chỉ.
-- **`otherPlaces`**: thêm địa điểm khác (cùng các khoá `label`, `placeName`, `address`, `mapLink`, `mapQuery`). Khi có từ hai địa điểm, phần bản đồ hiện nút chọn, ví dụ **Nhà trai / Nhà gái**; địa điểm trong `party` luôn là địa điểm chính, hiện đầu tiên. Để `otherPlaces: []` nếu chỉ có một địa điểm.
+- **`otherPlaces`**: thêm địa điểm khác (cùng các khoá `label`, `placeName`, `address`, `mapLink`, `mapQuery`). Khi có từ hai địa điểm, thiệp hiện **đủ địa chỉ các nhà** thành từng thẻ, mỗi thẻ có nút **Chỉ đường** riêng; khách chạm vào thẻ nào thì bản đồ chuyển tới nhà đó. Địa điểm trong `party` là địa điểm chính (gắn nhãn "Hôn lễ & tiệc cưới"), hiện đầu tiên. Để `otherPlaces: []` nếu chỉ có một địa điểm.
 
 ### Lịch trình
 

@@ -15,7 +15,20 @@
 .map-addr{color:var(--muted);font-style:italic;margin:6px 0 16px}
 .map-frame{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:18px;box-shadow:0 0 0 1px rgba(184,151,90,.3);background:#e7dcc7}
 .map-frame iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.9)}
-.map-tabs{display:inline-flex;gap:4px;padding:4px;margin:10px 0 14px;border-radius:999px;background:rgba(184,151,90,.14);box-shadow:0 0 0 1px rgba(184,151,90,.3) inset}
-.map-tabs button{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);background:transparent;border:0;
-  padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .6s var(--slow)}
-.map-tabs button[aria-selected="true"]{background:var(--olive);color:#f3e6c4;box-shadow:0 8px 18px -10px rgba(30,40,25,.8)}
+/* Nhiều địa điểm: thẻ cho từng nhà, chạm để đổi bản đồ */
+.places{display:grid;gap:12px;margin:12px 0 18px}
+.place{position:relative;padding:16px 18px 16px 22px;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.45);
+  border:1px solid rgba(141,111,58,.25);transition:all .7s var(--slow);outline:none}
+.place::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--gold);transform:scaleY(0);transition:transform .7s var(--slow)}
+.place:hover,.place:focus-visible{border-color:rgba(184,151,90,.6)}
+.place.on{background:linear-gradient(120deg,rgba(220,195,142,.25),rgba(255,255,255,.75));border-color:var(--gold);box-shadow:0 14px 28px -20px rgba(141,111,58,.9)}
+.place.on::before{transform:scaleY(1)}
+.place-tag{display:inline-block;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);
+  padding:5px 10px;border-radius:999px;background:rgba(184,151,90,.15)}
+.place:first-child .place-tag{background:var(--wine);color:#f6e3c0}
+.place-name{font:600 24px/1.2 var(--serif);color:var(--olive);margin:8px 0 2px}
+.place-addr{color:var(--muted);font-style:italic;font-size:17px;line-height:1.45}
+.place-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.place-see{font:italic 400 15px var(--serif);color:var(--gold-d);opacity:0;transition:opacity .5s}
+.place:not(.on) .place-see{opacity:.8}
+.map-card.multi .map-frame{margin-bottom:0}
