@@ -20,7 +20,7 @@
  */
 
 const SHEETS = {
-  rsvp:   { name: 'Tham dự',  head: ['Thời gian', 'Tên', 'Tham dự', 'Số người', 'Ghi chú'] },
+  rsvp:   { name: 'Tham dự',  head: ['Thời gian', 'Tên', 'Tham dự', 'Số người', 'Ghi chú', 'Nhóm'] },
   wishes: { name: 'Lời chúc', head: ['Thời gian', 'Tên', 'Lời chúc', 'Ẩn'] }
 };
 const MAX_WISHES = 150;   // số lời chúc gần nhất hiển thị trên thiệp
@@ -80,7 +80,7 @@ function doPost(e) {
       const name = clean_(data.name, 80);
       if (!name) return json_({ ok: false, error: 'thiếu tên' });
       const attend = data.attend === 'yes' ? 'Có' : 'Không';
-      sheet_('rsvp').appendRow([now, name, attend, attend === 'Có' ? clean_(data.guests, 3) : '', clean_(data.note, 200)]);
+      sheet_('rsvp').appendRow([now, name, attend, attend === 'Có' ? clean_(data.guests, 3) : '', clean_(data.note, 200), clean_(data.group, 40)]);
       return json_({ ok: true });
     }
     if (data.type === 'wish') {

@@ -67,6 +67,22 @@ window.WEDDING = {
     }
   ],
 
+  /* ---------- Nhóm khách (link mời riêng) ----------
+     Link mời có thêm "&nhom=ban" (chọn ở trang tao-link.html) sẽ dùng giờ tiệc và lịch trình
+     của nhóm đó thay cho mặc định ở trên. Ảnh bìa, đếm ngược, lịch, nút "Thêm vào lịch" đều đổi theo.
+     Link không có "nhom" → thiệp mặc định (cỗ gia đình 09:00 Chủ nhật).
+     Chỉ cần ghi những khoá muốn đổi; địa điểm vẫn hiện cả hai nhà như phần otherPlaces. */
+  groups: {
+    ban: {
+      label: "Bạn bè",                                   // tên hiện ở trang tạo link
+      party: { datetime: "2026-12-26T16:00:00+07:00" },  // 16:00 thứ Bảy, hôm trước ngày cưới
+      schedule: [
+        { time: "16:00", day: "Thứ Bảy 26/12", title: "Tiệc chung vui cùng bạn bè", icon: "toast" },
+        { time: "13:00", day: "Chủ nhật 27/12", title: "Hôn lễ", icon: "rings" }
+      ]
+    }
+  },
+
   /* ---------- Lịch trình ngày cưới ----------
      icon: welcome, toast, rings, car, heart */
   schedule: [

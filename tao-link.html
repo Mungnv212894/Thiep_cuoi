@@ -31,6 +31,12 @@
         <p class="hint">Mỗi dòng một tên, ví dụ <i>Bạn Lan</i>, <i>Anh Tuấn và gia đình</i>. Tên sẽ hiện trên phong bì ở dòng "Gửi tới …". Danh sách chỉ lưu trên trình duyệt của máy này.</p>
         <textarea id="guestList" rows="10" placeholder="Bạn Lan&#10;Anh Tuấn và gia đình&#10;Em Hoa và người thương"></textarea>
         <div class="row">
+          <label class="grow">Loại thiệp
+            <select id="groupSel"><option value="">Họ hàng &amp; gia đình (giờ mặc định)</option></select>
+          </label>
+        </div>
+        <p class="hint" id="groupHint"></p>
+        <div class="row">
           <label class="grow">Địa chỉ gốc của thiệp
             <input id="baseUrl" placeholder="http://192.168.1.10:8080/">
           </label>

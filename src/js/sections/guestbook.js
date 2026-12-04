@@ -117,6 +117,7 @@ export default {
           attend: rsvpForm.elements.attend.value,
           guests: Math.min(20, Math.max(1, parseInt(guestsInput.value, 10) || 1)),
           note: rsvpForm.elements.note.value.trim(),
+          group: cfg.raw.groups?.[cfg.group]?.label || (cfg.group ? cfg.group : 'Họ hàng & gia đình'),
           website: rsvpForm.elements.website.value
         };
         if (!r.name) { rsvpForm.elements.name.focus(); toast('Bạn nhập tên giúp chúng mình nhé'); return; }

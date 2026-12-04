@@ -12,7 +12,7 @@
 | 📍 Hôn lễ & tiệc cưới: tư gia nhà trai | Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Hà Nội |
 | 📍 Tư gia nhà gái | https://goo.gl/maps/63Kegr2tXWkMHaD97 |
 
-Link riêng cho từng khách có dạng `https://mungnv212894.github.io/Thiep_cuoi/?to=Tên khách`. Cách tạo nhanh nhất là dùng trang **Tạo link mời** ở bảng trên.
+Link riêng cho từng khách có dạng `https://mungnv212894.github.io/Thiep_cuoi/?to=Tên khách`. Link cho bạn bè thêm `&nhom=ban` để hiện giờ tiệc **16:00 thứ Bảy 26/12** (link không có `nhom` hiện cỗ gia đình 09:00 Chủ nhật 27/12). Cách tạo nhanh nhất là dùng trang **Tạo link mời** ở bảng trên.
 
 ---
 
@@ -140,6 +140,7 @@ http://192.168.x.x:8080/?to=Anh Tuấn và gia đình
 | Tham số | Tác dụng |
 |---|---|
 | `to=Tên` | Tên hiện trên phong bì ("Gửi tới…") và trên lá thư |
+| `nhom=ban` | Thiệp cho **bạn bè**: tiệc 16:00 thứ Bảy 26/12 thay cho cỗ gia đình 09:00 Chủ nhật. Ảnh bìa, đếm ngược, lịch, nút thêm vào lịch, lịch trình đổi theo. Chọn ở mục **Loại thiệp** trên trang Tạo link mời. Các nhóm khai báo trong `groups` của `config.js`. |
 | `skip` | Bỏ qua màn phong bì (tiện khi đang chỉnh sửa) |
 
 **Cách nhanh nhất:** vào **`/tao-link.html`**, dán danh sách tên (mỗi dòng một người) rồi bấm **Tạo link**. Nút **Sao chép** sẽ chép kèm sẵn một câu mời để gửi qua Zalo hoặc Messenger. Danh sách chỉ lưu trên trình duyệt của máy bạn.

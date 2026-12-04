@@ -12,7 +12,7 @@ export default {
     items.forEach((it, i) => {
       const icon = ICONS.includes(it.icon) ? it.icon : 'heart';
       const row = h('div', { class: 'tl-item', 'data-reveal': i % 2 ? 'right' : 'left' }, [
-        h('div', { class: 'tl-time' }, it.time),
+        h('div', { class: 'tl-time' }, [it.time, it.day ? h('small', { class: 'tl-day' }, it.day) : null]),
         h('div', { class: 'tl-icon', html: `<svg><use href="#ic-${icon}"/></svg>` }),
         h('div', { class: 'tl-title' }, it.title)
       ]);

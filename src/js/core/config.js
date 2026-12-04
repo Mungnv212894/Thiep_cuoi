@@ -21,6 +21,15 @@ export function loadConfig() {
   const params = new URLSearchParams(location.search);
   const guest = (params.get('to') || params.get('khach') || raw.defaultGuest || 'Quý khách').trim().slice(0, 60);
 
+  // Nhóm khách (?nhom=ban): ghi đè giờ tiệc / lịch trình theo config.groups
+  const groupKey = (params.get('nhom') || '').trim().toLowerCase();
+  const group = groupKey && raw.groups && Object.hasOwn(raw.groups, groupKey) ? raw.groups[groupKey] : null;
+  if (group) {
+    if (group.party) raw.party = { ...raw.party, lunar: '', ...group.party };
+    if (group.ceremony) raw.ceremony = { ...raw.ceremony, lunar: '', ...group.ceremony };
+    if (group.schedule) raw.schedule = group.schedule;
+  }
+
   const brideFirst = raw.nameOrder !== 'groom-first';
   const [A, B] = brideFirst ? [raw.bride, raw.groom] : [raw.groom, raw.bride];
 
@@ -57,6 +66,7 @@ export function loadConfig() {
 
   return {
     raw, guest, texts, params,
+    group: group ? groupKey : '',
     names: { first: A, second: B },
     dates: { ceremony: cerDate, party: partyDate, partyParts: p },
     flags: {
