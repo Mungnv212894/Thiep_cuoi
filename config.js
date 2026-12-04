@@ -36,23 +36,36 @@ window.WEDDING = {
      lunar: để trống "" thì thiệp tự tính ngày âm lịch */
   ceremony: {
     title: "Hôn lễ được cử hành tại",
-    place: "Tư gia nhà gái",
+    place: "Tư gia nhà trai",
     datetime: "2026-12-27T13:00:00+07:00",
     lunar: ""
   },
 
-  /* ---------- Tiệc cưới ---------- */
+  /* ---------- Tiệc cưới (địa điểm chính: tư gia nhà trai) ---------- */
   party: {
     datetime: "2026-12-27T09:00:00+07:00",
     lunar: "",
-    placeName: "Tư gia nhà gái",
-    address: "Số 3 Đường Đầm, Xóm Trại Thượng, Xã Dân Hòa, Hà Nội",
+    label: "Nhà trai",      // tên nút chọn trên bản đồ
+    placeName: "Tư gia nhà trai",
+    address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Hà Nội",
     // Link chỉ đường (mở Google Maps). Để trống "" sẽ tự tạo từ địa chỉ.
-    mapLink: "https://goo.gl/maps/63Kegr2tXWkMHaD97",
+    mapLink: "",
     // Từ khoá hoặc toạ độ "vĩ độ,kinh độ" để nhúng bản đồ. Để trống sẽ dùng địa chỉ.
-    mapQuery: "20.802778,105.742075",   // toạ độ ghim trên bản đồ (tư gia nhà gái)
+    mapQuery: "",
     durationHours: 6        // dùng cho nút "Thêm vào lịch"
   },
+
+  /* ---------- Địa điểm khác (hiện thành nút chọn trên bản đồ) ----------
+     Xoá hết phần tử trong [] nếu chỉ muốn một địa điểm. */
+  otherPlaces: [
+    {
+      label: "Nhà gái",
+      placeName: "Tư gia nhà gái",
+      address: "Số 3 Đường Đầm, Xóm Trại Thượng, Xã Dân Hòa, Hà Nội",
+      mapLink: "https://goo.gl/maps/63Kegr2tXWkMHaD97",
+      mapQuery: "20.802778,105.742075"
+    }
+  ],
 
   /* ---------- Lịch trình ngày cưới ----------
      icon: welcome, toast, rings, car, heart */

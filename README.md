@@ -9,7 +9,8 @@
 | 📖 Hướng dẫn sử dụng | https://mungnv212894.github.io/Thiep_cuoi/huong-dan.html |
 | 💻 Mã nguồn (GitHub) | https://github.com/Mungnv212894/Thiep_cuoi |
 | 🎵 Nhạc nền: Beautiful In White (Shane Filan) | https://www.youtube.com/watch?v=06-XXOTP3Gc |
-| 📍 Địa điểm: tư gia nhà gái | https://goo.gl/maps/63Kegr2tXWkMHaD97 |
+| 📍 Hôn lễ & tiệc cưới: tư gia nhà trai | Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Hà Nội |
+| 📍 Tư gia nhà gái | https://goo.gl/maps/63Kegr2tXWkMHaD97 |
 
 Link riêng cho từng khách có dạng `https://mungnv212894.github.io/Thiep_cuoi/?to=Tên khách`. Cách tạo nhanh nhất là dùng trang **Tạo link mời** ở bảng trên.
 
@@ -190,6 +191,7 @@ party:    { datetime: "2026-12-27T09:00:00+07:00", lunar: "",
 - Đồng hồ đếm ngược, lịch tháng và nút "Thêm vào lịch" đều lấy giờ từ `party.datetime`.
 - **`mapLink`** để trống thì nút Chỉ đường tự tìm theo địa chỉ. **`mapQuery`** nhận từ khoá (ví dụ "Nhà hàng ABC, Hà Nội") hoặc toạ độ `vĩ độ,kinh độ`. Toạ độ chính xác hơn.
   - Lấy toạ độ: mở link Google Maps, nhìn dãy số dạng `20.806682, 105.752545` ở ô tìm kiếm hoặc trên thanh địa chỉ.
+- **`otherPlaces`**: thêm địa điểm khác (cùng các khoá `label`, `placeName`, `address`, `mapLink`, `mapQuery`). Khi có từ hai địa điểm, phần bản đồ hiện nút chọn, ví dụ **Nhà trai / Nhà gái**; địa điểm trong `party` luôn là địa điểm chính, hiện đầu tiên. Để `otherPlaces: []` nếu chỉ có một địa điểm.
 
 ### Lịch trình
 
