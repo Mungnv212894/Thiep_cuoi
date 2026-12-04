@@ -28,6 +28,7 @@ export function loadConfig() {
     if (group.party) raw.party = { ...raw.party, lunar: '', ...group.party };
     if (group.ceremony) raw.ceremony = { ...raw.ceremony, lunar: '', ...group.ceremony };
     if (group.schedule) raw.schedule = group.schedule;
+    if (group.otherPlaces) raw.otherPlaces = group.otherPlaces;
   }
 
   const brideFirst = raw.nameOrder !== 'groom-first';

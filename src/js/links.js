@@ -19,13 +19,13 @@ const guestList = $('#guestList'), baseUrl = $('#baseUrl'), linkList = $('#linkL
 const raw = window.WEDDING;
 const fmt = iso => new Date(iso).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
 const groups = raw.groups || {};
-Object.entries(groups).forEach(([k, g]) => groupSel.append(h('option', { value: k }, `${g.label || k}${g.party?.datetime ? ` (${fmt(g.party.datetime)})` : ''}`)));
-groupSel.options[0].textContent = `Họ hàng & gia đình (${fmt(raw.party.datetime)})`;
+Object.entries(groups).filter(([, g]) => !g.hidden).forEach(([k, g]) => groupSel.append(h('option', { value: k }, `${g.label || k}${g.party?.datetime ? ` (${fmt(g.party.datetime)})` : ''}`)));
+groupSel.options[0].textContent = `${raw.defaultLabel || 'Mặc định'} (${fmt(raw.party.datetime)})`;
 groupSel.value = store.get('group') || '';
-if (groupSel.selectedIndex < 0) groupSel.value = '';
+if (groupSel.selectedIndex < 0 || groups[groupSel.value]?.hidden) groupSel.value = '';
 const updateHint = () => {
   const g = groups[groupSel.value];
-  $('#groupHint').textContent = g ? `Link sẽ có thêm "&nhom=${groupSel.value}": thiệp hiện giờ tiệc của nhóm ${g.label || groupSel.value}.` : 'Link không có "nhom": thiệp hiện giờ tiệc mặc định.';
+  $('#groupHint').textContent = g ? `Link sẽ có thêm "&nhom=${groupSel.value}": thiệp hiện giờ tiệc của nhóm ${g.label || groupSel.value}.` : `Link không có "nhom": thiệp ${raw.defaultLabel || 'mặc định'}.`;
 };
 updateHint();
 groupSel.addEventListener('change', () => { updateHint(); renderLinks(); });

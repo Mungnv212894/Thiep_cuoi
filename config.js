@@ -41,54 +41,78 @@ window.WEDDING = {
     lunar: ""
   },
 
-  /* ---------- Tiệc cưới (địa điểm chính: tư gia nhà trai) ---------- */
+  /* =====================================================================
+     BA LOẠI THIỆP — cùng một trang, khác nhau ở tham số "nhom" trên link:
+       (không có nhom)  → Bạn bè chú rể: tiệc 16:00 thứ Bảy 26/12 tại nhà trai
+       &nhom=giadinh    → Họ hàng, khách nhà trai: cỗ 09:00 Chủ nhật 27/12 tại nhà trai
+       &nhom=nhagai     → Khách nhà gái: tiệc 09:00 Chủ nhật 27/12 tại nhà gái
+     Tạo link nhanh: trang tao-link.html, mục "Loại thiệp".
+     ===================================================================== */
+
+  /* ---------- Thiệp mặc định: bạn bè chú rể ---------- */
+  defaultLabel: "Bạn bè chú rể",          // tên loại thiệp này ở trang tạo link
   party: {
-    datetime: "2026-12-27T09:00:00+07:00",
+    datetime: "2026-12-26T16:00:00+07:00",   // 16:00 thứ Bảy, hôm trước ngày cưới
     lunar: "",
-    label: "Nhà trai",      // tên nút chọn trên bản đồ
+    label: "Nhà trai",
+    tag: "Tiệc chung vui · Hôn lễ",          // nhãn đỏ trên thẻ địa điểm
     placeName: "Tư gia nhà trai",
     address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Hà Nội",
     // Link chỉ đường (mở Google Maps). Để trống "" sẽ tự tạo từ địa chỉ.
     mapLink: "",
     // Từ khoá hoặc toạ độ "vĩ độ,kinh độ" để nhúng bản đồ. Để trống sẽ dùng địa chỉ.
     mapQuery: "",
-    durationHours: 6        // dùng cho nút "Thêm vào lịch"
+    durationHours: 5        // dùng cho nút "Thêm vào lịch"
   },
-
-  /* ---------- Địa điểm khác (hiện thành nút chọn trên bản đồ) ----------
-     Xoá hết phần tử trong [] nếu chỉ muốn một địa điểm. */
+  // Địa điểm khác: hiện thêm thẻ địa chỉ + nút Chỉ đường riêng. [] nếu chỉ muốn một địa điểm.
   otherPlaces: [
     {
       label: "Nhà gái",
+      tag: "Nhà gái",
       placeName: "Tư gia nhà gái",
       address: "Số 3 Đường Đầm, Xóm Trại Thượng, Xã Dân Hòa, Hà Nội",
       mapLink: "https://goo.gl/maps/63Kegr2tXWkMHaD97",
       mapQuery: "20.802778,105.742075"
     }
   ],
-
-  /* ---------- Nhóm khách (link mời riêng) ----------
-     Link mời có thêm "&nhom=ban" (chọn ở trang tao-link.html) sẽ dùng giờ tiệc và lịch trình
-     của nhóm đó thay cho mặc định ở trên. Ảnh bìa, đếm ngược, lịch, nút "Thêm vào lịch" đều đổi theo.
-     Link không có "nhom" → thiệp mặc định (cỗ gia đình 09:00 Chủ nhật).
-     Chỉ cần ghi những khoá muốn đổi; địa điểm vẫn hiện cả hai nhà như phần otherPlaces. */
-  groups: {
-    ban: {
-      label: "Bạn bè",                                   // tên hiện ở trang tạo link
-      party: { datetime: "2026-12-26T16:00:00+07:00" },  // 16:00 thứ Bảy, hôm trước ngày cưới
-      schedule: [
-        { time: "16:00", day: "Thứ Bảy 26/12", title: "Tiệc chung vui cùng bạn bè", icon: "toast" },
-        { time: "13:00", day: "Chủ nhật 27/12", title: "Hôn lễ", icon: "rings" }
-      ]
-    }
-  },
-
-  /* ---------- Lịch trình ngày cưới ----------
-     icon: welcome, toast, rings, car, heart */
+  // Lịch trình (icon: welcome, toast, rings, car, heart)
   schedule: [
-    { time: "09:00", title: "Đón khách & khai tiệc", icon: "toast" },
-    { time: "13:00", title: "Hôn lễ",                icon: "rings" }
+    { time: "16:00", day: "Thứ Bảy 26/12",  title: "Tiệc chung vui cùng bạn bè", icon: "toast" },
+    { time: "13:00", day: "Chủ nhật 27/12", title: "Hôn lễ",                     icon: "rings" }
   ],
+
+  /* ---------- Các loại thiệp khác ----------
+     Chỉ ghi những gì khác thiệp mặc định; party ghi đè từng khoá, otherPlaces/schedule thay cả danh sách. */
+  groups: {
+    giadinh: {
+      label: "Họ hàng & khách nhà trai",
+      party: { datetime: "2026-12-27T09:00:00+07:00", tag: "Cỗ cưới · Hôn lễ", durationHours: 6 },
+      schedule: [
+        { time: "09:00", day: "Chủ nhật 27/12", title: "Đón khách & khai tiệc", icon: "toast" },
+        { time: "13:00", day: "Chủ nhật 27/12", title: "Hôn lễ",                icon: "rings" }
+      ]
+    },
+    nhagai: {
+      label: "Khách nhà gái",
+      party: {
+        datetime: "2026-12-27T09:00:00+07:00", durationHours: 6,
+        label: "Nhà gái", tag: "Tiệc cưới",
+        placeName: "Tư gia nhà gái",
+        address: "Số 3 Đường Đầm, Xóm Trại Thượng, Xã Dân Hòa, Hà Nội",
+        mapLink: "https://goo.gl/maps/63Kegr2tXWkMHaD97",
+        mapQuery: "20.802778,105.742075"
+      },
+      otherPlaces: [
+        { label: "Nhà trai", tag: "Hôn lễ", placeName: "Tư gia nhà trai",
+          address: "Nhà số 7, Xóm Đình, Thôn Trường Xuân, Xã Dân Hòa, Hà Nội", mapLink: "", mapQuery: "" }
+      ],
+      schedule: [
+        { time: "09:00", day: "Chủ nhật 27/12", title: "Đón khách & khai tiệc", icon: "toast" },
+        { time: "13:00", day: "Chủ nhật 27/12", title: "Lễ rước dâu · Hôn lễ",  icon: "rings" }
+      ]
+    },
+    ban: { label: "Bạn bè chú rể (giống link mặc định)", hidden: true }   // link cũ có &nhom=ban vẫn đúng
+  },
 
   /* ---------- Lời ngỏ / trích dẫn ---------- */
   quote: {

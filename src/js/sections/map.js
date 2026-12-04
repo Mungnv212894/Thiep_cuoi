@@ -33,7 +33,7 @@ export default {
       onclick: e => { if (!e.target.closest('a')) select(i); },
       onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } }
     }, [
-      h('span', { class: 'place-tag' }, [i === 0 ? 'Hôn lễ & tiệc cưới' : (p.note || p.label || '')]),
+      h('span', { class: 'place-tag' }, [p.tag || p.label || '']),
       h('h3', { class: 'place-name' }, p.placeName || p.label),
       h('p', { class: 'place-addr' }, p.address),
       h('div', { class: 'place-actions' }, [
