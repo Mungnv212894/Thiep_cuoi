@@ -32,3 +32,8 @@
 .place-see{font:italic 400 15px var(--serif);color:var(--gold-d);opacity:0;transition:opacity .5s}
 .place:not(.on) .place-see{opacity:.8}
 .map-card.multi .map-frame{margin-bottom:0}
+.cal-grid .d.party span{position:relative;z-index:1}
+.cal-grid .d.party::before{content:"";position:absolute;inset:6%;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(184,151,90,.12)}
+.cal-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin-top:14px;font:italic 400 16px var(--serif);color:var(--muted)}
+.cal-legend .lg-heart{color:var(--wine);font-style:normal;font-size:18px}
+.cal-legend .lg-ring{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold);margin-left:10px}

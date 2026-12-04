@@ -11,9 +11,12 @@ window.WEDDING = {
   bride: { name: "Thu",  fullName: "Nguyễn Thị Thu",  role: "Quý nữ" },
   monogram: "T & M",           // chữ trên con dấu sáp ở phong bì
 
-  /* Thứ tự hiển thị tên: "bride-first" (Thu & Mừng, thiệp nhà gái) hoặc "groom-first".
-     Thứ tự này cũng quyết định gia đình bên nào đứng trước ở phần báo hỷ. */
+  /* Thứ tự hiển thị tên: "bride-first" (Thu & Mừng) hoặc "groom-first" (Mừng & Thu). */
   nameOrder: "bride-first",
+  /* Bố mẹ bên nào đứng trước ở phần báo hỷ: "groom-first" (nhà trai) hoặc "bride-first" (nhà gái).
+     Thiệp nhà nào thì bố mẹ nhà đó lên trước: thiệp mặc định & họ hàng là thiệp nhà trai,
+     thiệp nhagai tự đổi sang "bride-first" (xem groups bên dưới). */
+  familyOrder: "groom-first",
 
   /* ---------- Gia đình hai bên ---------- */
   families: {
@@ -94,6 +97,7 @@ window.WEDDING = {
     },
     nhagai: {
       label: "Khách nhà gái",
+      familyOrder: "bride-first",          // thiệp nhà gái: bố mẹ nhà gái lên trước
       party: {
         datetime: "2026-12-27T09:00:00+07:00", durationHours: 6,
         label: "Nhà gái", tag: "Tiệc cưới",

@@ -1,11 +1,14 @@
 /** Lịch tháng có trái tim đánh dấu ngày cưới + nút thêm vào lịch (Google / .ics). */
 import { $, h } from '../core/dom.js';
-import { DOW_SHORT, icsDate } from '../core/format.js';
+import { DOW_SHORT, icsDate, partsVN } from '../core/format.js';
 
 export default {
   name: 'calendar',
   init({ cfg }) {
-    const { y, m, d } = cfg.dates.partyParts;
+    // Trái tim = ngày cưới (hôn lễ). Ngày tiệc khác ngày cưới (vd tiệc bạn bè hôm trước) → vòng vàng.
+    const { y, m, d } = partsVN(cfg.dates.ceremony);
+    const pp = cfg.dates.partyParts;
+    const partyDay = pp.y === y && pp.m === m && pp.d !== d ? pp.d : 0;
     const grid = $('#calendar');
     const order = [1, 2, 3, 4, 5, 6, 0]; // bắt đầu từ thứ hai
     order.forEach(i => grid.append(h('div', { class: 'dow' }, DOW_SHORT[i])));
@@ -15,10 +18,16 @@ export default {
     for (let i = 0; i < lead; i++) grid.append(h('div'));
     for (let day = 1; day <= days; day++) {
       const dow = (lead + day - 1) % 7;
-      const cell = h('div', { class: 'd' + (dow === 6 ? ' sun' : '') + (day === d ? ' mark' : '') });
+      const cell = h('div', { class: 'd' + (dow === 6 ? ' sun' : '') + (day === d ? ' mark' : '') + (day === partyDay ? ' party' : '') });
       if (day === d) cell.innerHTML = '<svg viewBox="0 0 64 64"><use href="#heart"/></svg>';
       cell.append(h('span', {}, day));
       grid.append(cell);
+    }
+    if (partyDay) {
+      grid.after(h('p', { class: 'cal-legend' }, [
+        h('span', { class: 'lg-heart', 'aria-hidden': 'true' }, '♥'), ` Ngày cưới ${d}/${m}`,
+        h('span', { class: 'lg-ring', 'aria-hidden': 'true' }), ` Mời dự tiệc ${pp.hh}:${pp.mm} · ${partyDay}/${m}`
+      ]));
     }
 
     // Sự kiện lịch
