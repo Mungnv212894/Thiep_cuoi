@@ -51,9 +51,11 @@ export function loadConfig() {
     firstFull: A.fullName, secondFull: B.fullName,
     firstRole: A.role, secondRole: B.role,
     monogram: raw.monogram || `${A.name[0]} & ${B.name[0]}`,
-    shortDate: `${pad2(p.d)} · ${pad2(p.m)} · ${p.y}`,
-    dotDate: `${pad2(p.d)}.${pad2(p.m)}.${p.y}`,
-    dowShort: DOW_VI[p.dow],
+    // Ảnh bìa, phong bì, bìa album: luôn là NGÀY CƯỚI (ngày hôn lễ), giống nhau ở mọi loại thiệp.
+    // Giờ mời riêng của từng loại thiệp hiện ở phần Tiệc cưới / lịch trình.
+    shortDate: `${pad2(c.d)} · ${pad2(c.m)} · ${c.y}`,
+    dotDate: `${pad2(c.d)}.${pad2(c.m)}.${c.y}`,
+    dowShort: DOW_VI[c.dow],
     timeStr: `${p.hh}:${p.mm}`,
     cerTime: `${c.hh}:${c.mm}`,
     cerDow: DOW_VI[c.dow],
